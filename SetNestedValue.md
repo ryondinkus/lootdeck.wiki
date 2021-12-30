@@ -5,13 +5,13 @@ Sets a value in a table, supporting dot notation for nested values.
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
 | t | [Table](https://www.lua.org/pil/2.5.html) | The table to set the value in | ✅ |
-| key | string | The key to set | ✅ |
-| value | any | The value to set the key to |  |
+| key | [String](https://www.lua.org/pil/2.4.html) | The key to set | ✅ |
+| value | Any | The value to set the key to |  |
 
 ## Returns
 | Type | Description |
 | --- | --- |
-| nil |  |
+| [Nil](https://www.lua.org/pil/2.1.html) |  |
 
 ## Example
 
