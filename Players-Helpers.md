@@ -254,15 +254,15 @@ Checks all item slots of a given player to see if they have an active item. Incl
 **Example**
 
 ```lua
-local player1 = Isaac.GetPlayer(0) -- player:GetPlayerType == PlayerType.PLAYER_CAIN
-local player2 = Isaac.GetPlayer(1) -- player:GetPlayerType == PlayerType.PLAYER_CAIN_B
+local player1 = Isaac.GetPlayer(0) -- player:GetPlayerType() == PlayerType.PLAYER_CAIN
+local player2 = Isaac.GetPlayer(1) -- player:GetPlayerType() == PlayerType.PLAYER_CAIN_B
 
 LootDeckAPI.HasActiveItem(player1) -- Returns false
 LootDeckAPI.HasActiveItem(player2) -- Returns true
 ```
 
 ## TriggerOnRoomEntryPEffectUpdate
-This function is intended to be run every frame via MC_POST_PEFFECT_UPDATE, and allows you to run a function at the start of every room with active enemies, Challenge Room wave, Boss Rush wave, Greed Mode wave, and whenever an enemy is spawned.
+This function is intended to be run every frame via MC_POST_PEFFECT_UPDATE. It allows you to run a function at the start of every room with active enemies, Challenge Room wave, Boss Rush wave, Greed Mode wave, and whenever an enemy is spawned, as long as the player is holding a certain item.
 
 **Parameters**
 | Name | Type | Description | Is Required? |
@@ -292,4 +292,30 @@ mod:AddCallback(ModCallbacks.MC_POST_PEFFECT_UPDATE, function(_, player)
 end)
 
 -- This block of code will print "eggs benedict benedict benedict benedict..." as long as the player is holding The Sad Onion.
+```
+
+## ForEachPlayer
+Runs a given function on every player in the room. Optionally, can run on players who are only holding a specific item.
+
+**Parameters**
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+| callback | function(p) | The function to run on every player. p refers to the player, and is optional. | ✅ |  |
+| collectibleId | [CollectibleType](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) | The collectible that the player must have for the function to run |  | nil |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| any | Returns whatever the callback parameter returns |
+
+**Example**
+
+```lua
+local player1 = Isaac.GetPlayer(0) -- player:GetPlayerType() == PlayerType.PLAYER_ISAAC
+local player2 = Isaac.GetPlayer(1) -- player:GetPlayerType() == PlayerType.PLAYER_MAGDELENE
+
+LootDeckAPI.ForEachPlayer(function(player)
+    print(player:GetPlayerType())
+end)
+-- prints "0" "1"
 ```
