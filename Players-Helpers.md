@@ -271,7 +271,7 @@ This function is intended to be run every frame via MC_POST_PEFFECT_UPDATE, and 
 | collectibleId | [CollectibleType](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) | The item that the player must have for the function to run | ✅ |
 | initialize | function | A function that runs when the effect is first triggered | ✅ |
 | callback | function | A function that runs every frame after being triggered | ✅ |
-| tag | string | The subtype of the above EffectVariant | Name of a data tag to attach to the player, usually the tag of the item or card associated with the revive effect | ✅ |
+| tag | string | Name of a data tag to attach to the player, usually the tag of the item or card associated with the revive effect | ✅ |
 
 **Returns**
 | Type | Description |
