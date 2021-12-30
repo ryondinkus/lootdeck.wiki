@@ -165,7 +165,7 @@ LootDeckAPI.TakeSelfDamage(player, 1) -- player:GetHearts() == 1
 LootDeckAPI.TakeSelfDamage(player, 1, true) -- player:GetHearts() == 0
 ```
 
-## CheckHolyMantleBlockDamage
+## CheckHolyMantleDamage
 Checks if damage being dealt would be blocked by Holy Mantle. Holy Mantle does not block any type of self-damage, except for Curse Room Doors.
 
 **Parameters**
@@ -183,7 +183,7 @@ Checks if damage being dealt would be blocked by Holy Mantle. Holy Mantle does n
 **Example**
 
 ```lua
-LootDeckAPI.CheckHolyMantleBlockDamage(40, 0, nil) -- Returns true
-LootDeckAPI.CheckHolyMantleBlockDamage(40, DamageFlag.DAMAGE_CURSED_DOOR, nil) -- Returns true
-LootDeckAPI.CheckHolyMantleBlockDamage(40, DamageFlag.DAMAGE_IV_BAG, nil) -- Returns false
+LootDeckAPI.CheckHolyMantleDamage(40, 0, nil) -- Returns true
+LootDeckAPI.CheckHolyMantleDamage(40, DamageFlag.DAMAGE_CURSED_DOOR, nil) -- Returns true
+LootDeckAPI.CheckHolyMantleDamage(40, DamageFlag.DAMAGE_IV_BAG, nil) -- Returns false
 ```
