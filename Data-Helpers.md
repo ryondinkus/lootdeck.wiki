@@ -32,6 +32,7 @@ Loads the currently stored Loot Deck data from the current save's .dat file.
 | Type | Description |
 | --- | --- |
 | [Table](https://www.lua.org/pil/2.5.html) | The most recently persisted Loot Deck save data |
+| [Nil](https://www.lua.org/pil/2.1.html) | If no data is saved |
 
 **Example**
 ```lua
