@@ -160,7 +160,7 @@ Deals "self-damage" to a given player, which ignores invincibility frames and do
 ```lua
 local player = Isaac.GetPlayer(0) -- Isaac:GetHearts() == 2
 
-LootDeckAPI.TakeSelfDamage(player, 1) -- Isaac:GetHearts() == 1
-LootDeckAPI.TakeSelfDamage(player, 1) -- Isaac:GetHearts() == 1
-LootDeckAPI.TakeSelfDamage(player, 1, true) -- Isaac:GetHearts() == 0
+LootDeckAPI.TakeSelfDamage(player, 1) -- player:GetHearts() == 1
+LootDeckAPI.TakeSelfDamage(player, 1) -- player:GetHearts() == 1
+LootDeckAPI.TakeSelfDamage(player, 1, true) -- player:GetHearts() == 0
 ```
