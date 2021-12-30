@@ -20,5 +20,5 @@ local ages = {
    edmund = 1
 }
 
-LootDeckAPI.LengthOfTable(ages) # Returns 3
+LootDeckAPI.LengthOfTable(ages) -- Returns 3
 ```
