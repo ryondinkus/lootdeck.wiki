@@ -82,7 +82,7 @@ assert(LootDeckAPI.LoadKey("anotherCoolMod") == "isSomehowCooler") -- Passes
 
 ## FlattenEntityData
 
-Converts any entities in a table recursively to a data structure that can be persisted and rehydrated by [RehydrateEntityData](#RehydrateEntityData).
+Converts any [entities](https://wofsauge.github.io/IsaacDocs/rep/Entity.html) in a table recursively to a data structure that can be persisted and rehydrated by [RehydrateEntityData](#RehydrateEntityData).
 
 **Arguments**
 | Name | Type | Description | Is Required? | 
@@ -117,6 +117,50 @@ local flattenedData = LootDeckAPI.FlattenEntityData(myData)
 --          savedType = "userdata",
 --          initSeed = "<init_seed>"
 --       },
+--       name = "My Entity"
+--    }
+-- }
+```
+
+## RehydrateEntityData
+
+Converts any entities flattened by [FlattenEntityData](#FlattenEntityData) back into an [Entity](https://wofsauge.github.io/IsaacDocs/rep/Entity.html). 
+
+:warning: **If the entity does not exist within the current room when this function is called, it will be replaces with [Nil](https://www.lua.org/pil/2.1.html)**
+
+**Arguments**
+| Name | Type | Description | Is Required? | 
+| --- | --- | --- | :---: |
+| data | [Table](https://www.lua.org/pil/2.5.html) | A table usually containing flattened [entities](https://wofsauge.github.io/IsaacDocs/rep/Entity.html) | ✅ |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| [Table](https://www.lua.org/pil/2.5.html) | The original table with all entities' data rehydrated |
+
+**Example**
+```lua
+local flattenedData = {
+   {
+      savedType = "userdata",
+      initSeed = "<init_seed>"
+   },
+   {
+      main = {
+         savedType = "userdata",
+         initSeed = "<init_seed>"
+      },
+      name = "My Entity"
+   }
+}
+
+local rehydratedData = LootDeckAPI.RehydrateEntityData(flattenedData )
+
+-- Returns
+-- {
+--    Entity(),
+--    {
+--       main = nil, (entity didn't exist anymore)
 --       name = "My Entity"
 --    }
 -- }
