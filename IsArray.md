@@ -9,7 +9,7 @@ Checks whether a function is an array-like table.
 ## Returns
 | Type | Description |
 | --- | --- |
-| boolean | Whether or not the table is an array-like table |
+| [Boolean](https://www.lua.org/pil/2.2.html) | Whether or not the table is an array-like table |
 
 ## Example
 
