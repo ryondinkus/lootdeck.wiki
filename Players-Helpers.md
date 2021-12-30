@@ -233,6 +233,29 @@ This function is intended to be run every frame via MC_POST_PLAYER_UPDATE, and r
 
 ```lua
 mod:AddCallback(ModCallbacks.MC_POST_PLAYER_UPDATE, function(_, player)
-    helper.RevivePlayerPostPlayerUpdate(player, "item", "itemRevive")
+    LootDeckAPI.RevivePlayerPostPlayerUpdate(player, "item", "itemRevive")
 end)
+```
+
+## HasActiveItem
+Checks all item slots of a given player to see if they have an active item. Includes Schoolbag and pocket actives.
+
+**Parameters**
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to revive | ✅ |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| boolean | Returns true if active item is found, false otherwise |
+
+**Example**
+
+```lua
+local player1 = Isaac.GetPlayer(0) -- player:GetPlayerType == PlayerType.PLAYER_CAIN
+local player2 = Isaac.GetPlayer(1) -- player:GetPlayerType == PlayerType.PLAYER_CAIN_B
+
+LootDeckAPI.HasActiveItem(player1) -- Returns false
+LootDeckAPI.HasActiveItem(player2) -- Returns true
 ```
