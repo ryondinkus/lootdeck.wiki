@@ -1,5 +1,24 @@
 These are general, not Binding of Isaac specific helper functions.
 
+## ConvertBitSet64ToBitSet128
+
+Converts a BitSet64 to a BitSet128. Used in BOI for [tear flags](https://wofsauge.github.io/IsaacDocs/rep/enums/TearFlags.html)
+
+**Arguments**
+| Name | Type | Description | Is Required? | 
+| --- | --- | --- | :---: |
+| x | BitSet64 | The BitSet to convert | ✅ |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| BitSet128 | The converted BitSet |
+
+**Example**
+```lua
+LootDeckAPI.ConvertBitSet64ToBitSet128(2) -- Returns 4
+```
+
 ## TableContains
 
 Checks if a table contains an element.
