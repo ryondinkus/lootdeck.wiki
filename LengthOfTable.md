@@ -4,7 +4,7 @@ Gets the length of an unordered (dictionary-like) table. This is a replacement f
 ## Parameters
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| table | [Table](https://www.lua.org/pil/2.5.html) | The table to get the length of | ✅ |
+| t | [Table](https://www.lua.org/pil/2.5.html) | The table to get the length of | ✅ |
 
 ## Returns
 | Type | Description |
@@ -14,7 +14,11 @@ Gets the length of an unordered (dictionary-like) table. This is a replacement f
 ## Example
 
 ```lua
-local ages = { bruce = 69, allie = 420, edmund = 1 }
+local ages = {
+   bruce = 69,
+   allie = 420,
+   edmund = 1
+}
 
 LootDeckAPI.LengthOfTable(ages) # Returns 3
 ```
