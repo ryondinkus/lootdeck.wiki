@@ -79,3 +79,45 @@ Gets the value of a key from the saved data.
 ```lua
 assert(LootDeckAPI.LoadKey("anotherCoolMod") == "isSomehowCooler") -- Passes
 ```
+
+## FlattenEntityData
+
+Converts any entities in a table recursively to a data structure that can be persisted and rehydrated by [RehydrateEntityData](#RehydrateEntityData).
+
+**Arguments**
+| Name | Type | Description | Is Required? | 
+| --- | --- | --- | :---: |
+| data | [Table](https://www.lua.org/pil/2.5.html) | A table usually containing entities that need to be persisted | ✅ |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| [Table](https://www.lua.org/pil/2.5.html) | The original table with all entities' data flattened |
+
+**Example**
+```lua
+local myData = {
+   Entity(),
+   {
+      main = Entity(),
+      name = "My Entity"
+   }
+}
+
+local flattenedData = LootDeckAPI.FlattenEntityData(myData)
+
+-- Returns
+-- {
+--    {
+--       savedType = "userdata",
+--       initSeed = "<init_seed>"
+--    },
+--    {
+--       main = {
+--          savedType = "userdata",
+--          initSeed = "<init_seed>"
+--       },
+--       name = "My Entity"
+--    }
+-- }
+```
