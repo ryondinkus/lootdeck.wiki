@@ -4,12 +4,12 @@ Gets the sign of a number (negative or positive)
 ## Parameters
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| x | number | The number to get the sign of | ✅ |
+| x | [Number](https://www.lua.org/pil/2.3.html) | The number to get the sign of | ✅ |
 
 ## Returns
 | Type | Description |
 | --- | --- |
-| integer | If the number is negative, it will return `-1`, if it is positive it will return `1`, and if it is 0 it will return `0` |
+| [Number](https://www.lua.org/pil/2.3.html) | If the number is negative, it will return `-1`, if it is positive it will return `1`, and if it is 0 it will return `0` |
 
 ## Example
 
