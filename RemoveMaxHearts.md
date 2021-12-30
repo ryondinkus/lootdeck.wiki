@@ -1,5 +1,5 @@
 ## Description
-Removes a given number of heart containers from a given player.
+Removes a given number of heart containers from a given player. Removes Soul Hearts from characters like ??? and removes Bone Hearts from The Forgotten.
 
 ## Parameters
 | Name | Type | Description | Is Required? | 
