@@ -2,10 +2,10 @@
 Has an equally random chance of running any of the functions that are passed into it.
 
 ## Parameters
-| Name | Type | Description | Is Required? | 
-| --- | --- | --- | :---: |
-| rng | [RNG](https://wofsauge.github.io/IsaacDocs/rep/RNG.html) | An RNG object to choose the function |  |
-| shouldDouble | [Boolean](https://www.lua.org/pil/2.2.html) | Whether or not to run the selected function twice |  |
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+| rng | [RNG](https://wofsauge.github.io/IsaacDocs/rep/RNG.html) | An RNG object to choose the function |  | Loot Deck's RNG |
+| shouldDouble | [Boolean](https://www.lua.org/pil/2.2.html) | Whether or not to run the selected function twice |  | `false` |
 | ...functions | [Function](https://www.lua.org/pil/5.html) | Any number of functions to randomly choose from | ✅ |
 
 ## Returns
