@@ -4,7 +4,7 @@ These are general, not Binding of Isaac specific helper functions.
 
 Checks if a table contains an element.
 
-### Parameters
+##### Parameters
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
 | t | [Table](https://www.lua.org/pil/2.5.html) | The table to search for the element in | ✅ |
