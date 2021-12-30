@@ -1,6 +1,6 @@
 These are general, not Binding of Isaac specific helper functions.
 
-# TableContains
+## TableContains
 
 Checks if a table contains an element.
 
@@ -24,7 +24,7 @@ LootDeckAPI.TableContains(bruce, "Bruce") -- Returns true
 LootDeckAPI.TableContains(bruce, "Taylor") -- Returns false
 ```
 
-# LengthOfTable
+## LengthOfTable
 
 Gets the length of an unordered (dictionary-like) table. This is a replacement for using `#myTable`, since it doesn't work on a non-array-like table.
 
@@ -50,7 +50,7 @@ local ages = {
 LootDeckAPI.LengthOfTable(ages) -- Returns 3
 ```
 
-# Sign
+## Sign
 
 Gets the sign of a number (negative or positive)
 
@@ -74,7 +74,7 @@ LootDeckAPI.Sign(420) -- Returns 1
 LootDeckAPI.Sign(0) -- Returns 0
 ```
 
-# SetNestedValue
+## SetNestedValue
 
 Sets a value in a table, supporting dot notation for nested values.
 
@@ -111,7 +111,7 @@ LootDeckAPI.SetNestedValue(people, "brian.age", 42)
 assert(people.brian.age == 42) -- Passes
 ```
 
-# IsArray
+## IsArray
 
 Checks whether a function is an array-like table.
 
@@ -143,7 +143,7 @@ LootDeckAPI.IsArray(arrayLikeTable) -- Returns true
 LootDeckAPI.IsArray(dictLikeTable) -- Returns false
 ```
 
-# RunRandomFunction
+## RunRandomFunction
 
 Has an equally random chance of running any of the functions that are passed into it.
 
@@ -182,7 +182,7 @@ LootDeckAPI.RunRandomFunction(RNG(), false, one, two, three) -- Prints either "O
 LootDeckAPI.RunRandomFunction(RNG(), true, one, two, three) -- Prints either "One One", "Two Two", or "Three Three" and returns 1, 2, or 3 respectively
 ```
 
-# PercentageChance
+## PercentageChance
 
 Calculates a percentage chance and returns `true` or `false` whether or not a random number falls in that chance.
 
