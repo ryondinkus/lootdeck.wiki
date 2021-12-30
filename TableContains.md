@@ -4,7 +4,7 @@ Checks if a table contains an element.
 ## Parameters
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| table | [Table](https://www.lua.org/pil/2.5.html) | The table to search for the element in | ✅ |
+| t | [Table](https://www.lua.org/pil/2.5.html) | The table to search for the element in | ✅ |
 | element | any | The element to search for | ✅ |
 
 ## Returns
