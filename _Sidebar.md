@@ -1,9 +1,0 @@
-### * Helpers
-###    * Utils
-###       * [TableContains](TableContains)
-###       * [LengthOfTable](LengthOfTable)
-###       * [Sign](Sign)
-###       * [SetNestedValue](SetNestedValue)
-###       * [IsArray](IsArray)
-###       * [RunRandomFunction](RunRandomFunction)
-###       * [PercentageChance](PercentageChance)
