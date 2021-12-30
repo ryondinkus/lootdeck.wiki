@@ -3,7 +3,7 @@ Gets the length of an unordered (dictionary-like) table. This is a replacement f
 
 ## Parameters
 | Name | Type | Description | Is Required? | 
-| --- | --- | --- | --- |
+| --- | --- | --- | :---: |
 | table | [Table](https://www.lua.org/pil/2.5.html) | The table to get the length of | ✅ |
 
 ## Returns
