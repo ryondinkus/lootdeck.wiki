@@ -1,0 +1,20 @@
+## Description
+Check if given player is a character who can only gain Soul Hearts or Black Hearts. (Does not work on modded characters)
+
+## Parameters
+| Name | Type | Description | Is Required? | 
+| --- | --- | --- | :---: |
+| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |
+
+## Returns
+| Type | Description |
+| --- | --- |
+| boolean | True if the player can only gain Soul/Black Hearts, false otherwise |
+
+## Example
+
+```lua
+local player = Isaac.GetPlayer(0) -- player:GetPlayerType() == PlayerType.PLAYER_XXX
+
+LootDeckAPI.IsSoulHeartFarty(player) -- Results in true
+```
