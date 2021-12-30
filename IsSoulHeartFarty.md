@@ -9,7 +9,7 @@ Check if given player is a character who can only gain Soul Hearts or Black Hear
 ## Returns
 | Type | Description |
 | --- | --- |
-| boolean | True if the player can only gain Soul/Black Hearts, false otherwise |
+| [Boolean](https://www.lua.org/pil/2.2.html) | True if the player can only gain Soul/Black Hearts, false otherwise |
 
 ## Example
 
