@@ -243,7 +243,7 @@ Checks all item slots of a given player to see if they have an active item. Incl
 
 **Parameters**
 | Name | Type | Description | Is Required? |
-| --- | --- | --- | :---: | --- |
+| --- | --- | --- | :---: |
 | p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to revive | ✅ |
 
 **Returns**
