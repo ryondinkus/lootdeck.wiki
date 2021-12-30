@@ -22,7 +22,7 @@ LootDeckAPI.SaveData({ myModData = "isCool" }) -- Saves to the current save file
 
 ## LoadData
 
-Loads the currently stored Loot Deck data from the current save's .dat file
+Loads the currently stored Loot Deck data from the current save's .dat file.
 
 **Arguments**
 | Name | Type | Description | Is Required? | 
@@ -38,4 +38,44 @@ Loads the currently stored Loot Deck data from the current save's .dat file
 local savedData = LootDeckAPI.LoadData()
 
 assert(savedData.myModData == "isCool") -- Passes
+```
+
+## SaveKey
+
+Sets a key to a value in the current save data, then persists the changes.
+
+**Arguments**
+| Name | Type | Description | Is Required? | 
+| --- | --- | --- | :---: |
+| key | [String](https://www.lua.org/pil/2.4.html) | The key to set the value of | ✅ |
+| value | Any | The value to set the key to |  |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+
+**Example**
+```lua
+LootDeckAPI.SaveKey("anotherCoolMod", "isSomehowCooler")
+
+assert(LootDeckAPI.LoadData().anotherCoolMod == "isSomehowCooler") -- Passes
+```
+
+## LoadKey
+
+Gets the value of a key from the saved data.
+
+**Arguments**
+| Name | Type | Description | Is Required? | 
+| --- | --- | --- | :---: |
+| key | [String](https://www.lua.org/pil/2.4.html) | The key to get the value of | ✅ |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| Any | The value of the key |
+
+**Example**
+```lua
+assert(LootDeckAPI.LoadKey("anotherCoolMod") == "isSomehowCooler") -- Passes
 ```
