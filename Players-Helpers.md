@@ -221,7 +221,6 @@ This function is intended to be run every frame via MC_POST_PLAYER_UPDATE, and r
 | --- | --- | --- | :---: | --- |
 | p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to revive | ✅ |
 | tag | string | Name of a data tag to attach to the player, usually the tag of the item or card associated with the revive effect | ✅ |
-| reviveTag | string | Name of a data tag to attach to the player, usually the tag of the item or card associated with the revive effect + "revive" | ✅ |
 | callback | function | The function to be run on player revival, if any |  | nil |
 
 **Returns**
@@ -233,7 +232,9 @@ This function is intended to be run every frame via MC_POST_PLAYER_UPDATE, and r
 
 ```lua
 mod:AddCallback(ModCallbacks.MC_POST_PLAYER_UPDATE, function(_, player)
-    LootDeckAPI.RevivePlayerPostPlayerUpdate(player, "item", "itemRevive")
+    LootDeckAPI.RevivePlayerPostPlayerUpdate(player, "item", function()
+        print("You are alive :) :) :)")
+    end)
 end)
 ```
 
