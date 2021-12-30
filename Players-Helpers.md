@@ -138,3 +138,29 @@ LootDeckAPI.GetPlayerOrSubPlayerByType(player1, PlayerType.PLAYER_THESOUL) -- Re
 LootDeckAPI.GetPlayerOrSubPlayerByType(player2, PlayerType.PLAYER_THEFORGOTTEN) -- Returns the inactive subplayer
 LootDeckAPI.GetPlayerOrSubPlayerByType(player2, PlayerType.PLAYER_THESOUL) -- Returns the active subplayer
 ```
+
+## TakeSelfDamage
+Deals "self-damage" to a given player, which ignores invincibility frames and does not give any damage-related penalties (i.e. lowering Devil Deal chance). Self-damage also cannot kill the player, and will leave them at half a heart, unless specified otherwise.
+
+**Parameters**
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to deal damage to | ✅ |
+| dmg | integer | The amount of damage to deal (1 unit = 1 half heart) | ✅ |
+| canKill | boolean | Damage will be able to kill the player |  | false |
+| prioritizeRedHearts | boolean | Damage dealt will prioritize Red Hearts over Soul Hearts if the player has both |  | false |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| nil |  |
+
+**Example**
+
+```lua
+local player = Isaac.GetPlayer(0) -- Isaac:GetHearts() == 2
+
+LootDeckAPI.TakeSelfDamage(player, 1) -- Isaac:GetHearts() == 1
+LootDeckAPI.TakeSelfDamage(player, 1) -- Isaac:GetHearts() == 1
+LootDeckAPI.TakeSelfDamage(player, 1, true) -- Isaac:GetHearts() == 0
+```
