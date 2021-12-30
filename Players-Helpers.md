@@ -117,7 +117,7 @@ Checks if a given player is a certain PlayerType, or if they have a subplayer of
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
 | player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |
-| type | [PlayerType](https://moddingofisaac.com/docs/rep/enums/PlayerType.html?h=playertype) | The player type to check for | ✅ |
+| type | [PlayerType](https://moddingofisaac.com/docs/rep/enums/PlayerType.html) | The player type to check for | ✅ |
 
 **Returns**
 | Type | Description |
@@ -163,4 +163,27 @@ local player = Isaac.GetPlayer(0) -- Isaac:GetHearts() == 2
 LootDeckAPI.TakeSelfDamage(player, 1) -- player:GetHearts() == 1
 LootDeckAPI.TakeSelfDamage(player, 1) -- player:GetHearts() == 1
 LootDeckAPI.TakeSelfDamage(player, 1, true) -- player:GetHearts() == 0
+```
+
+## CheckHolyMantleBlockDamage
+Checks if damage being dealt would be blocked by Holy Mantle. Holy Mantle does not block any type of self-damage, except for Curse Room Doors.
+
+**Parameters**
+| Name | Type | Description | Is Required? |
+| --- | --- | --- | :---: | --- |
+| damageAmount | float | The amount of damage being dealt | ✅ |
+| damageFlags | [DamageFlag](https://moddingofisaac.com/docs/rep/enums/DamageFlag.html) | The DamageFlags associated with the damage | ✅ |
+| damageSource | [EntityRef](https://moddingofisaac.com/docs/rep/EntityRef.html) | The source of the damage | ✅ |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| boolean | Returns true if damage would be blocked by Holy Mantle, false if not |
+
+**Example**
+
+```lua
+LootDeckAPI.CheckHolyMantleBlockDamage(40, 0, nil) -- Returns true
+LootDeckAPI.CheckHolyMantleBlockDamage(40, DamageFlag.DAMAGE_CURSED_DOOR, nil) -- Returns true
+LootDeckAPI.CheckHolyMantleBlockDamage(40, DamageFlag.DAMAGE_IV_BAG, nil) -- Returns false
 ```
