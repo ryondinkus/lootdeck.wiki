@@ -65,24 +65,25 @@ LootDeckAPI.GetPlayerMaxHeartTotal(player2) -- returns 6
 ```
 
 ## FindHealthToAdd
-Given a player 
+Given a player and an amount of Heart Containers to add, determines how many containers will actually be added without going over the player's health cap. This is really only used when adding Heart Containers via AddTemporaryHealth(), and likely won't have much use outside of that.
 
 **Parameters**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
 | p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |
+| hp | integer | The amount of health being added (1 unit = 1 half container) | ✅ |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| integer | The amount of heart containers the player has (1 unit = 1 half container) |
+| integer | The amount of health to be added when accounting for health cap (1 unit = 1 half container) |
 
 **Example**
 
 ```lua
-local player1 = Isaac.GetPlayer(0) -- player:GetMaxHearts() == 6 and player:GetPlayerType() == PlayerType.PLAYER_ISAAC
-local player2 = Isaac.GetPlayer(1) -- player:GetSoulHearts() == 6 and player:GetPlayerType() == PlayerType.PLAYER_XXX
+local player = Isaac.GetPlayer(0) -- player:GetMaxHearts() == 6 and player:GetHeartLimit() == 24
 
-LootDeckAPI.GetPlayerMaxHeartTotal(player1) -- returns 6
-LootDeckAPI.GetPlayerMaxHeartTotal(player2) -- returns 6
+LootDeckAPI.FindHealthToAdd(player, 4) -- returns 4
+LootDeckAPI.FindHealthToAdd(player, 18) -- returns 18
+LootDeckAPI.FindHealthToAdd(player, 100) -- returns 18
 ```
