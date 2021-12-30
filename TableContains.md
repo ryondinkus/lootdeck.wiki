@@ -10,7 +10,7 @@ Checks if a table contains an element.
 ## Returns
 | Type | Description |
 | --- | --- |
-| boolean | Whether or not the element was found |
+| [Boolean](https://www.lua.org/pil/2.2.html) | Whether or not the element was found |
 
 ## Example
 
