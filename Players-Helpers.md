@@ -187,3 +187,28 @@ LootDeckAPI.CheckHolyMantleDamage(40, 0, nil) -- Returns true
 LootDeckAPI.CheckHolyMantleDamage(40, DamageFlag.DAMAGE_CURSED_DOOR, nil) -- Returns true
 LootDeckAPI.CheckHolyMantleDamage(40, DamageFlag.DAMAGE_IV_BAG, nil) -- Returns false
 ```
+
+## HolyMantleEffect
+Triggers a Holy Mantle effect, creating the mantle poof + sound effect and adding 60s of invincibility to the given player. Can be passed EffectVariants and SoundEffects to be used instead.
+
+**Parameters**
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to trigger the Holy Mantle effect on | ✅ |
+| sound | [SoundEffect](https://moddingofisaac.com/docs/rep/enums/SoundEffect.html) | The SoundEffect to play |  | SoundEffect.SOUND_HOLY_MANTLE |
+| effectVariant | [EffectVariant](https://moddingofisaac.com/docs/rep/enums/EffectVariant.html) | The EffectVariant to play on the player |  | EffectVariant.POOF02 |
+| effectSubtype | int | The subtype of the above EffectVariant |  | 11 |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| nil |  |
+
+**Example**
+
+```lua
+local player = Isaac.GetPlayer(0)
+
+LootDeckAPI.HolyMantleEffect(player) -- Plays default Holy Mantle effect on player
+LootDeckAPI.HolyMantleEffect(player, SoundEffect.SOUND_FART, EffectVariant.BOMB_EXPLOSION) -- Plays explosion effect and fart sound on player
+```
