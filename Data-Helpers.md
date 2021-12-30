@@ -14,9 +14,28 @@ Saves data to Loot Deck's mod data file.
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Nil](https://www.lua.org/pil/2.1.html) |  |
 
 **Example**
 ```lua
-LootDeckAPI.SaveData({ myModData: "isCool" }) -- Saves to the current save file's .dat
+LootDeckAPI.SaveData({ myModData = "isCool" }) -- Saves to the current save file's .dat
+```
+
+## LoadData
+
+Loads the currently stored Loot Deck data from the current save's .dat file
+
+**Arguments**
+| Name | Type | Description | Is Required? | 
+| --- | --- | --- | :---: |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| [Table](https://www.lua.org/pil/2.5.html) | The most recently persisted Loot Deck save data |
+
+**Example**
+```lua
+local savedData = LootDeckAPI.LoadData()
+
+assert(savedData.myModData == "isCool") -- Passes
 ```
