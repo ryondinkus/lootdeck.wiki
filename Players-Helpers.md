@@ -319,3 +319,24 @@ LootDeckAPI.ForEachPlayer(function(player)
 end)
 -- prints "0" "1"
 ```
+
+## GetStartingItemsFromPlayer
+Given a player, returns their starting items. Does not work on Eden, Tainted Eden, or modded characters.
+
+**Parameters**
+| Name | Type | Description | Is Required? |
+| --- | --- | --- | :---: |
+| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check for running the function | ✅ |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| Table | A table of [CollectibleTypes](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) that the player starts with |
+
+**Example**
+
+```lua
+local player = Isaac.GetPlayer(1) -- player:GetPlayerType() == PlayerType.PLAYER_MAGDELENE
+
+LootDeckAPI.GetStartingItemsFromPlayer(player) -- Returns {CollectibleType.COLLECTIBLE_YUM_HEART}
+```
