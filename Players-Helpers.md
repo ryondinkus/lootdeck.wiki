@@ -260,3 +260,36 @@ local player2 = Isaac.GetPlayer(1) -- player:GetPlayerType == PlayerType.PLAYER_
 LootDeckAPI.HasActiveItem(player1) -- Returns false
 LootDeckAPI.HasActiveItem(player2) -- Returns true
 ```
+
+## TriggerOnRoomEntryPEffectUpdate
+This function is intended to be run every frame via MC_POST_PEFFECT_UPDATE, and allows you to run a function at the start of every room with active enemies, Challenge Room wave, Boss Rush wave, Greed Mode wave, and whenever an enemy is spawned.
+
+**Parameters**
+| Name | Type | Description | Is Required? |
+| --- | --- | --- | :---: |
+| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check for running the function | ✅ |
+| collectibleId | [CollectibleType](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) | The item that the player must have for the function to run | ✅ |
+| initialize | function | A function that runs when the effect is first triggered | ✅ |
+| callback | function | A function that runs every frame after being triggered | ✅ |
+| tag | string | The subtype of the above EffectVariant | Name of a data tag to attach to the player, usually the tag of the item or card associated with the revive effect | ✅ |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| nil |  |
+
+**Example**
+
+```lua
+local function Initialize()
+    print("eggs")
+end
+
+mod:AddCallback(ModCallbacks.MC_POST_PEFFECT_UPDATE, function(_, player)
+    LootDeckAPI.TriggerOnRoomEntryPEffectUpdate(p, CollectibleType.COLLECTIBLE_SAD_ONION, Initialize, function()
+        print("benedict")
+    end, "item");
+end)
+
+-- This block of code will print "eggs benedict benedict benedict benedict..." as long as the player is holding The Sad Onion.
+```
