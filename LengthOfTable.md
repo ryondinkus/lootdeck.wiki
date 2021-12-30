@@ -9,7 +9,7 @@ Gets the length of an unordered (dictionary-like) table. This is a replacement f
 ## Returns
 | Type | Description |
 | --- | --- |
-| integer | The number of fields in the table |
+| [Number](https://www.lua.org/pil/2.3.html) | The number of fields in the table |
 
 ## Example
 
