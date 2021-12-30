@@ -1,5 +1,5 @@
 ## Description
-Removes a given number of heart containers from a given player. Removes Soul Hearts from characters like ??? and removes Bone Hearts from The Forgotten.
+Removes a given number of heart containers from a given player. Removes Soul Hearts from characters like ??? and removes Bone Hearts from The Forgotten. Used primarily to remove heart containers given by AddTemporaryHealth().
 
 ## Parameters
 | Name | Type | Description | Is Required? | 
