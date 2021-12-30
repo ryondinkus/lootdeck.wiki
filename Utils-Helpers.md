@@ -16,7 +16,7 @@ Converts a BitSet64 to a BitSet128. Used in BOI for [tear flags](https://wofsaug
 
 **Example**
 ```lua
-LootDeckAPI.ConvertBitSet64ToBitSet128(2) -- Returns 4
+LootDeckAPI.ConvertBitSet64ToBitSet128(2) -- Returns BitSet128: 00..004
 ```
 
 ## TableContains
