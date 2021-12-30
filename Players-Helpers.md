@@ -241,7 +241,7 @@ end)
 Checks all item slots of a given player to see if they have an active item. Includes Schoolbag and pocket actives.
 
 **Parameters**
-| Name | Type | Description | Is Required? | Default |
+| Name | Type | Description | Is Required? |
 | --- | --- | --- | :---: | --- |
 | p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to revive | ✅ |
 
