@@ -212,3 +212,27 @@ local player = Isaac.GetPlayer(0)
 LootDeckAPI.HolyMantleEffect(player) -- Plays default Holy Mantle effect on player
 LootDeckAPI.HolyMantleEffect(player, SoundEffect.SOUND_FART, EffectVariant.BOMB_EXPLOSION) -- Plays explosion effect and fart sound on player
 ```
+
+## RevivePlayerPostPlayerUpdate
+This function is intended to be run every frame via MC_POST_PLAYER_UPDATE, and revives the given player after they die.
+
+**Parameters**
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to revive | ✅ |
+| tag | string | Name of a data tag to attach to the player, usually the tag of the item or card associated with the revive effect | ✅ |
+| reviveTag | string | Name of a data tag to attach to the player, usually the tag of the item or card associated with the revive effect + "revive" | ✅ |
+| callback | function | The function to be run on player revival, if any |  | nil |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| nil |  |
+
+**Example**
+
+```lua
+mod:AddCallback(ModCallbacks.MC_POST_PLAYER_UPDATE, function(_, player)
+    helper.RevivePlayerPostPlayerUpdate(player, "item", "itemRevive")
+end)
+```
