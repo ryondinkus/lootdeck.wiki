@@ -21,7 +21,7 @@ LootDeckAPI.IsSoulHeartFarty(player) -- Returns true
 ```
 
 ## RemoveMaxHearts
-Removes a given number of heart containers from a given player. Removes Soul Hearts from characters like ??? and removes Bone Hearts from The Forgotten. Used primarily to remove heart containers given by [AddTemporaryHealth()](#AddTemporaryHealth).
+Removes a given number of heart containers from a given player. Removes Soul Hearts from characters that only gain Soul/Black Hearts, like ???, and removes Bone Hearts from The Forgotten. Used primarily to remove heart containers given by [AddTemporaryHealth()](#AddTemporaryHealth).
 
 **Parameters**
 | Name | Type | Description | Is Required? | 
@@ -38,7 +38,7 @@ Removes a given number of heart containers from a given player. Removes Soul Hea
 ```lua
 local player = Isaac.GetPlayer(0) -- player:GetMaxHearts() == 4
 
-LootDeckAPI.RemoveMaxHearts(player, 1) -- player:GetMaxHearts() == 2
+LootDeckAPI.RemoveMaxHearts(player, 2) -- player:GetMaxHearts() == 2
 ```
 
 ## GetPlayerMaxHeartTotal
