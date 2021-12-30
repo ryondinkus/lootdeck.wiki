@@ -1,5 +1,7 @@
 These are general, not Binding of Isaac specific helper functions.
 
+[test](#TableContains)
+
 ## ConvertBitSet64ToBitSet128
 
 Converts a BitSet64 to a BitSet128. Used in BOI for [tear flags](https://wofsauge.github.io/IsaacDocs/rep/enums/TearFlags.html)
