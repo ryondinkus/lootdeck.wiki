@@ -15,8 +15,7 @@ Checks if a table contains an element.
 | --- | --- |
 | [Boolean](https://www.lua.org/pil/2.2.html) | Whether or not the element was found |
 
-### Example
-
+**Example**
 ```lua
 local bruce = { name = "Bruce", age = 69 }
 
