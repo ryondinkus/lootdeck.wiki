@@ -26,20 +26,19 @@ LootDeckAPI.TableContains(bruce, "Taylor") -- Returns false
 
 # LengthOfTable
 
-## Description
 Gets the length of an unordered (dictionary-like) table. This is a replacement for using `#myTable`, since it doesn't work on a non-array-like table.
 
-## Parameters
+**Arguments**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
 | t | [Table](https://www.lua.org/pil/2.5.html) | The table to get the length of | ✅ |
 
-## Returns
+**Returns**
 | Type | Description |
 | --- | --- |
 | [Number](https://www.lua.org/pil/2.3.html) | The number of fields in the table |
 
-## Example
+**Example**
 
 ```lua
 local ages = {
@@ -53,20 +52,19 @@ LootDeckAPI.LengthOfTable(ages) -- Returns 3
 
 # Sign
 
-## Description
 Gets the sign of a number (negative or positive)
 
-## Parameters
+**Arguments**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
 | x | [Number](https://www.lua.org/pil/2.3.html) | The number to get the sign of | ✅ |
 
-## Returns
+**Returns**
 | Type | Description |
 | --- | --- |
 | [Number](https://www.lua.org/pil/2.3.html) | If the number is negative, it will return `-1`, if it is positive it will return `1`, and if it is 0 it will return `0` |
 
-## Example
+**Example**
 
 ```lua
 LootDeckAPI.Sign(-69) -- Returns -1
@@ -78,22 +76,21 @@ LootDeckAPI.Sign(0) -- Returns 0
 
 # SetNestedValue
 
-## Description
 Sets a value in a table, supporting dot notation for nested values.
 
-## Parameters
+**Arguments**
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
 | t | [Table](https://www.lua.org/pil/2.5.html) | The table to set the value in | ✅ |
 | key | [String](https://www.lua.org/pil/2.4.html) | The key to set | ✅ |
 | value | Any | The value to set the key to |  | [Nil](https://www.lua.org/pil/2.1.html) |
 
-## Returns
+**Returns**
 | Type | Description |
 | --- | --- |
 | [Nil](https://www.lua.org/pil/2.1.html) |  |
 
-## Example
+**Example**
 
 ```lua
 local people = {
@@ -116,20 +113,19 @@ assert(people.brian.age == 42) -- Passes
 
 # IsArray
 
-## Description
 Checks whether a function is an array-like table.
 
-## Parameters
+**Arguments**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
 | t | [Table](https://www.lua.org/pil/2.5.html) | The table to check | ✅ |
 
-## Returns
+**Returns**
 | Type | Description |
 | --- | --- |
 | [Boolean](https://www.lua.org/pil/2.2.html) | Whether or not the table is an array-like table |
 
-## Example
+**Example**
 
 ```lua
 local arrayLikeTable = {
@@ -149,22 +145,21 @@ LootDeckAPI.IsArray(dictLikeTable) -- Returns false
 
 # RunRandomFunction
 
-## Description
 Has an equally random chance of running any of the functions that are passed into it.
 
-## Parameters
+**Arguments**
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
 | rng | [RNG](https://wofsauge.github.io/IsaacDocs/rep/RNG.html) | An RNG object to choose the function |  | Loot Deck's RNG |
 | shouldDouble | [Boolean](https://www.lua.org/pil/2.2.html) | Whether or not to run the selected function twice |  | `false` |
 | ...functions | [Function](https://www.lua.org/pil/5.html) | Any number of functions to randomly choose from | ✅ |
 
-## Returns
+**Returns**
 | Type | Description |
 | --- | --- |
 | Any | The response from the only (or second, if doubled) call of the function |
 
-## Example
+**Example**
 
 ```lua
 function one()
@@ -189,22 +184,21 @@ LootDeckAPI.RunRandomFunction(RNG(), true, one, two, three) -- Prints either "On
 
 # PercentageChance
 
-## Description
 Calculates a percentage chance and returns `true` or `false` whether or not a random number falls in that chance.
 
-## Parameters
+**Arguments**
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
 | percent | [Number](https://www.lua.org/pil/2.3.html) | A percent chance, normally 0 through 100 | ✅ |
 | max | [Number](https://www.lua.org/pil/2.3.html) | The maximum percentage the `percent` argument |  | 100 |
 | rng | [RNG](https://wofsauge.github.io/IsaacDocs/rep/RNG.html) | An RNG object |  | Loot Deck's RNG |
 
-## Returns
+**Returns**
 | Type | Description |
 | --- | --- |
 | [Boolean](https://www.lua.org/pil/2.2.html) | Whether or not the random number was inside the chance |
 
-## Example
+**Example**
 
 ```lua
 LootDeckAPI.PercentageChance(25) -- Returns true ~25% of the time
