@@ -165,3 +165,20 @@ local rehydratedData = LootDeckAPI.RehydrateEntityData(flattenedData )
 --    }
 -- }
 ```
+
+## SaveGame
+
+Saves each players' Loot Deck data, as well as each familiars' data, to the Loot Deck mod's .dat file.
+
+**Arguments**
+| Name | Type | Description | Is Required? | 
+| --- | --- | --- | :---: |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+
+**Example**
+```lua
+LootDeckAPI.SaveGame() -- Used on exit
+```
