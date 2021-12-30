@@ -15,7 +15,7 @@ Check if given player is a character who can only gain Soul Hearts or Black Hear
 **Example**
 
 ```lua
-local player = Isaac.GetPlayer(0) -- ex. player:GetPlayerType() == PlayerType.PLAYER_XXX
+local player = Isaac.GetPlayer(0) -- player:GetPlayerType() == PlayerType.PLAYER_XXX
 
 LootDeckAPI.IsSoulHeartFarty(player) -- Returns true
 ```
