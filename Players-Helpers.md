@@ -107,5 +107,34 @@ Adds a given amount of Heart Containers to a given player. These heart container
 ```lua
 local player = Isaac.GetPlayer(0)
 
-LootDeckAPI.AddTemporaryHealth(player, 4)
+LootDeckAPI.AddTemporaryHealth(player, 4) -- This adds two full temporary heart containers to the player
+```
+
+## GetPlayerOrSubPlayerByType
+Checks if a given player is a certain PlayerType, or if they have a subplayer of that PlayerType, then returns that player/subplayer. Can be useful for access either part of The Forgotten, regardless of which subplayer is active.
+
+**Parameters**
+| Name | Type | Description | Is Required? | 
+| --- | --- | --- | :---: |
+| player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |
+| type | [PlayerType](https://moddingofisaac.com/docs/rep/enums/PlayerType.html?h=playertype) | The player type to check for | ✅ |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player or subplayer of the given type |
+| nil | If neither the player nor subplayer are of the given type |
+
+**Example**
+
+```lua
+local player1 = Isaac.GetPlayer(0) -- Isaac:GetPlayerType() == PlayerType.PLAYER_THEFORGOTTEN
+-- The Forgotten is the current active subplayer
+local player2 = Isaac.GetPlayer(1) -- Isaac:GetPlayerType() == PlayerType.PLAYER_THESOUL
+-- The Soul is the current active subplayer
+
+LootDeckAPI.GetPlayerOrSubPlayerByType(player1, PlayerType.PLAYER_THEFORGOTTEN) -- Returns the active subplayer
+LootDeckAPI.GetPlayerOrSubPlayerByType(player1, PlayerType.PLAYER_THESOUL) -- Returns the inactive subplayer
+LootDeckAPI.GetPlayerOrSubPlayerByType(player2, PlayerType.PLAYER_THEFORGOTTEN) -- Returns the inactive subplayer
+LootDeckAPI.GetPlayerOrSubPlayerByType(player2, PlayerType.PLAYER_THESOUL) -- Returns the active subplayer
 ```
