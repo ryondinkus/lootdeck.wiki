@@ -396,3 +396,26 @@ local player = Isaac.GetPlayer(1) -- player:GetPlayerType() == PlayerType.PLAYER
 LootDeckAPI.GetRandomItemIdInInventory(player) -- Returns {CollectibleType.COLLECTIBLE_ETERNAL_D6}
 LootDeckAPI.GetRandomItemIdInInventory(player, {}, nil, true) -- Returns {CollectibleType.COLLECTIBLE_HOLY_MANTLE}
 ```
+
+## GetPlayerSpriteOffset
+Finds the sprite offset of a given player relative to their position (flying offset, position offset, Tainted Forgotten's offset)
+
+**Parameters**
+| Name | Type | Description | Is Required? |
+| --- | --- | --- | :---: |
+| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| [Vector](https://moddingofisaac.com/docs/rep/Vector.html) | The player's offset vector |
+
+**Example**
+
+```lua
+local player1 = Isaac.GetPlayer(0) -- player:GetPlayerType() == PlayerType.PLAYER_ISAAC
+local player2 = Isaac.GetPlayer(1) -- player:GetPlayerType() == PlayerType.PLAYER_THELOST
+
+LootDeckAPI.GetPlayerSpriteOffset(player1) -- Returns Vector(0,0)
+LootDeckAPI.GetPlayerSpriteOffset(player2) -- Returns Vector(0,-4)
+```
