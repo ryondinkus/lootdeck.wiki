@@ -21,7 +21,7 @@ Creates a new [Sprite](https://wofsauge.github.io/IsaacDocs/rep/Sprite.html).
 LootDeckAPI.CreateSprite("gfx/ui/hud.amn2", "gfx/ui/hud.png", "HoloShimmer") -- Creates a sprite, replacing the default spritesheet and playing the "HoloShimmer" animation
 ```
 
-## GetHUDPositionForCard
+## GetHUDCardPosition
 
 Gets the correct card HUD position vector for the specified player, accounting for HUD offset. If the second argument `sprite` is included, it will be resized to half size if the player is 2nd, 3rd, or 4th player.
 
@@ -38,7 +38,7 @@ Gets the correct card HUD position vector for the specified player, accounting f
 
 **Example**
 ```lua
-local cardHudVector = LootDeckAPI.GetHUDPositionForCard(Isaac.GetPlayer(0)) -- Returns a bottom right position where the first player's card would show
+local cardHudVector = LootDeckAPI.GetHUDCardPosition(Isaac.GetPlayer(0)) -- Returns a bottom right position where the first player's card would show
 ```
 
 ## CreateCardAnimation
@@ -56,9 +56,71 @@ If `animationContainer` argument is empty, then a new sprite will be created, ot
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Vector](https://wofsauge.github.io/IsaacDocs/rep/Vector.html) | The screen position to render a card at |
+| [LootCardAnimation](Loot-Deck-Types#lootcardanimation) | The new (or existing) lootcard animation |
 
 **Example**
 ```lua
-local cardHudVector = LootDeckAPI.GetHUDPositionForCard(Isaac.GetPlayer(0)) -- Returns a bottom right position where the first player's card would show
+local lootcardAnimation
+
+LootDeckAPI.CreateCardAnimation(lootcardAnimation, "gfx/ui/lootcard.anm2")
+
+assert(lootcardAnimation ~= nil) -- Passes
+```
+
+## StartLootcardAnimation
+
+Starts a lootcard animation.
+
+**Arguments**
+| Name | Type | Description | Is Required? | 
+| --- | --- | --- | :---: |
+| lootcardAnimationContainer | [LootCardAnimation](Loot-Deck-Types#lootcardanimation) | An existing lootcard animation | ✅ |
+| lootcardTag | [String](https://www.lua.org/pil/2.4.html) | The tag of the lootcard to play the animation of | ✅ |
+| animationName | [String](https://www.lua.org/pil/2.4.html) | The name of the animation to start on |  |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+
+**Example**
+```lua
+LootDeckAPI.StartLootcardAnimation(lootcardAnimation, "theMagician", "Pickup") -- Plays a pickup animation of "The Magician"
+```
+
+## PlayLootcardPickupAnimation
+
+Starts a lootcard pickup animation on the player
+
+**Arguments**
+| Name | Type | Description | Is Required? | 
+| --- | --- | --- | :---: |
+| p | [EntityPlayer](https://wofsauge.github.io/IsaacDocs/rep/EntityPlayer.html) | The player to play the animation on | ✅ |
+| cardId | [Number](https://www.lua.org/pil/2.3.html) | The id of the lootcard to play the animation of | ✅ |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+
+**Example**
+```lua
+LootDeckAPI.PlayLootcardPickupAnimation(Isaac.GetPlayer(0), lootcards.penny.id) -- Plays the pickup animation of "A Penny"
+```
+
+## PlayLootcardUseAnimation
+
+Starts a lootcard use animation on the player
+
+**Arguments**
+| Name | Type | Description | Is Required? | 
+| --- | --- | --- | :---: |
+| p | [EntityPlayer](https://wofsauge.github.io/IsaacDocs/rep/EntityPlayer.html) | The player to play the animation on | ✅ |
+| cardId | [Number](https://www.lua.org/pil/2.3.html) | The id of the lootcard to play the animation of | ✅ |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+
+**Example**
+```lua
+LootDeckAPI.PlayLootcardUseAnimation(Isaac.GetPlayer(0), lootcards.penny.id) -- Plays the use animation of "A Penny"
 ```
