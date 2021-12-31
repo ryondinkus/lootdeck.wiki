@@ -1,5 +1,5 @@
 These are helper functions that relate to pickups.
-## FeckDechoEdmundMcmillen
+## CanPickupPickup
 Checks if a given pickup can be picked up by a player, namely hearts and batteries.
 
 **Parameters**
@@ -18,8 +18,8 @@ Checks if a given pickup can be picked up by a player, namely hearts and batteri
 ```lua
 local player = Isaac.GetPlayer(0) -- player:GetPlayerType() == PlayerType.PLAYER_XXX
 
-LootDeckAPI.FeckDechoEdmundMcmillen(player, redHeart) -- Returns false
-LootDeckAPI.FeckDechoEdmundMcmillen(player, soulHeart) -- Returns true
+LootDeckAPI.CanPickupPickup(player, redHeart) -- Returns false
+LootDeckAPI.CanPickupPickup(player, soulHeart) -- Returns true
 ```
 
 ## CanBuyPickup
