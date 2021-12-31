@@ -65,3 +65,31 @@ LootDeckAPI.CalculateRefund(15) -- Returns {EntityType.ENTITY_PICKUP, PickupVari
 LootDeckAPI.CalculateRefund(-1) -- Returns {EntityType.ENTITY_PICKUP, PickupVariant.PICKUP_PILL, Isaac.AddPillEffectToPool(PillEffect.PILLEFFECT_HEALTH_UP), 1}
 LootDeckAPI.CalculateRefund(-4) -- Returns {EntityType.ENTITY_PICKUP, PickupVariant.PICKUP_PILL, Isaac.AddPillEffectToPool(PillEffect.PILLEFFECT_HEALTH_UP), 1, EntityType.ENTITY_PICKUP, PickupVariant.PICKUP_HEART, HeartSubType.HEART_SOUL, 2}
 ```
+
+## CustomCoinPrePickupCollision
+Used for running a custom function on collision with a custom coin pickup. Meant to run every MC_PRE_PICKUP_COLLISION callback.
+
+**Parameters**
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+| pi | [EntityPickup](https://moddingofisaac.com/docs/rep/EntityPickup.html) | The pickup being collided with | ✅ |  |
+| e | [Entity](https://moddingofisaac.com/docs/rep/Entity.html) | The entity colliding with the pickup | ✅ |  |
+| amount | integer | The amount of coins to add on pickup | ✅ |  |
+| sfx | [SoundEffect](https://moddingofisaac.com/docs/rep/enums/SoundEffect.html) | The sound effect to play on pickup |  | nil |
+| isFinished | function | A custom function to run on pickup (when the collision is finished) |  | nil |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| [Nil](https://www.lua.org/pil/2.1.html) |  |
+
+**Example**
+
+```lua
+mod:AddCallback(ModCallbacks.MC_PRE_PICKUP_COLLISION, function(_, pi, e)
+    helper.CustomCoinPrePickupCollision(pi, e, 3, SoundEffect.SOUND_PENNYPICKUP, function(p)
+        print("eggs")
+    end)
+end)
+-- This is the collision callback for a custom coin that adds 3 Coin and prints "eggs" to the console on pickup
+```
