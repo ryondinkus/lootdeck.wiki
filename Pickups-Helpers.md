@@ -138,3 +138,30 @@ local player = Isaac.GetPlayer(0) -- player:GetPlayerType() == PlayerType.PLAYER
 
 LootDeckAPI.GlyphOfBalance(player, RNG()) -- returns {PickupVariant.PICKUP_KEY, KeySubType.KEY_NORMAL}
 ```
+
+## IsCoin
+Given a pickup, returns if it's a coin or not. Works on custom Loot Deck coins.
+
+**Parameters**
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+| pickup | [EntityPickup](https://moddingofisaac.com/docs/rep/EntityPickup.html) | The pickup to check | ✅ |  |
+| customOnly | [Boolean](https://www.lua.org/pil/2.2.html) | If true, only check for custom Loot Deck coins and exclude base game coins |  | false |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| [Boolean](https://www.lua.org/pil/2.2.html) | Returns true if pickup is a coin, false otherwise |
+
+**Example**
+
+```lua
+-- pickup1 is a Red Heart
+-- pickup2 is a Penny
+-- pickup3 is a Charged Penny
+
+LootDeckAPI.IsCoin(pickup1) -- returns false
+LootDeckAPI.IsCoin(pickup2) -- returns true
+LootDeckAPI.IsCoin(pickup2, true) -- returns false
+LootDeckAPI.IsCoin(pickup3, true) -- returns true
+```
