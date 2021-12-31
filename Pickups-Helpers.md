@@ -67,7 +67,7 @@ LootDeckAPI.CalculateRefund(-4) -- Returns {EntityType.ENTITY_PICKUP, PickupVari
 ```
 
 ## CustomCoinPrePickupCollision
-Used for running a custom function on collision with a custom coin pickup. Meant to run every MC_PRE_PICKUP_COLLISION callback.
+Used for handling collision logic with a custom coin pickup. Meant to run every MC_PRE_PICKUP_COLLISION callback.
 
 **Parameters**
 | Name | Type | Description | Is Required? | Default |
@@ -92,4 +92,27 @@ mod:AddCallback(ModCallbacks.MC_PRE_PICKUP_COLLISION, function(_, pi, e)
     end)
 end)
 -- This is the collision callback for a custom coin that adds 3 Coin and prints "eggs" to the console on pickup
+```
+
+## CustomCoinPickupUpdate
+Used for handling update logic on a custom coin pickup. Meant to run every MC_POST_PICKUP_UPDATE callback.
+
+**Parameters**
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+| pi | [EntityPickup](https://moddingofisaac.com/docs/rep/EntityPickup.html) | The pickup being updated | ✅ |  |
+| sfx | [SoundEffect](https://moddingofisaac.com/docs/rep/enums/SoundEffect.html) | The sound effect to play when the pickup hits the ground on spawn |  | nil |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| [Nil](https://www.lua.org/pil/2.1.html) |  |
+
+**Example**
+
+```lua
+local function MC_POST_PICKUP_UPDATE(_, pi)
+    helper.CustomCoinPickupUpdate(pi, SoundEffect.SOUND_MOM_VOX_EVILLAUGH)
+end
+-- This is the update callback for a custom coin that plays Mom's laugh when it hits the ground
 ```
