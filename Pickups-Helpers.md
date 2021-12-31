@@ -116,3 +116,25 @@ local function MC_POST_PICKUP_UPDATE(_, pi)
 end
 -- This is the update callback for a custom coin that plays Mom's laugh when it hits the ground
 ```
+
+## GlyphOfBalance
+Given a player, returns a pickup variant and subtype based on what Glyph of Balance would spawn. If no conditions for Glyph of Balance are met, returns either a Full Red Heart, Bomb, Key, or Penny.
+
+**Parameters**
+| Name | Type | Description | Is Required? |
+| --- | --- | --- | :---: |
+| player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |
+| rng | [RNG](https://moddingofisaac.com/docs/rep/RNG.html) | An RNG object for determining certain pickup spawns | ✅ |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| [Table](https://www.lua.org/pil/2.5.html) | Returns a table with a pickup Variant and SubType |
+
+**Example**
+
+```lua
+local player = Isaac.GetPlayer(0) -- player:GetPlayerType() == PlayerType.PLAYER_ISAAC
+
+LootDeckAPI.GlyphOfBalance(player, RNG()) -- returns {PickupVariant.PICKUP_KEY, KeySubType.KEY_NORMAL}
+```
