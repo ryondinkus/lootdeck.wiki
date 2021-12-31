@@ -340,3 +340,32 @@ local player = Isaac.GetPlayer(1) -- player:GetPlayerType() == PlayerType.PLAYER
 
 LootDeckAPI.GetStartingItemsFromPlayer(player) -- Returns {CollectibleType.COLLECTIBLE_YUM_HEART}
 ```
+
+## GetPlayerInventory
+Gets a list all of the item IDs in a given player's inventory, in order of ID.
+
+**Parameters**
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |  |
+| blacklist | Table | A list of [CollectibleTypes](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) to not include in the inventory table |  | nil |
+| ignoreId | integer | An Id of a single [CollectibleType](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) to not include in the inventory table |  | nil |
+| ignoreActives | boolean | Active items will not be included in the inventory table |  | false |
+| ignoreStartingItems | boolean | Character starting items will not be included in the inventory table. Doesn't work Eden, Tainted Eden, or modded characters |  | false |
+| ignoreQuestItems | boolean | Quest items will not be included in the inventory table |  | false |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| Table | A list of collectible IDs |
+
+**Example**
+
+```lua
+local player = Isaac.GetPlayer(1) -- player:GetPlayerType() == PlayerType.PLAYER_THELOST
+
+LootDeckAPI.GetPlayerInventory(player) -- Returns {CollectibleType.COLLECTIBLE_HOLY_MANTLE, CollectibleType.COLLECTIBLE_ETERNAL_D6}
+LootDeckAPI.GetPlayerInventory(player, {}, CollectibleType.COLLECTIBLE_HOLY_MANTLE) -- Returns {CollectibleType.COLLECTIBLE_ETERNAL_D6}
+LootDeckAPI.GetPlayerInventory(player, {}, nil, true) -- Returns {CollectibleType.COLLECTIBLE_HOLY_MANTLE}
+LootDeckAPI.GetPlayerInventory(player, {}, nil, false, true) -- Returns {}
+```
