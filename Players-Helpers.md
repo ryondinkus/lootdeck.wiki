@@ -427,7 +427,7 @@ Gives a charge amount to a given player's active item. The active is selected ba
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
 | p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to give a charge | ✅ |  |
-| value | integer | The amount of charge to add to the active | ✅ | nil |
+| value | integer | The amount of charge to add to the active | ✅ |  |
 | animate | boolean | Plays EffectVariant.BATTERY and SoundEffect.SOUND_BATTERYCHARGE |  | false |
 
 **Returns**
@@ -441,4 +441,27 @@ Gives a charge amount to a given player's active item. The active is selected ba
 local player = Isaac.GetPlayer(0) -- player:GetActiveCharge() == 2
 
 LootDeckAPI.AddActiveCharge(player, 1) -- player:GetActiveCharge() == 3
+```
+
+## GetPlayerControllerIndex
+Returns the ControllerIndex of a given player
+
+**Parameters**
+| Name | Type | Description | Is Required? |
+| --- | --- | --- | :---: |
+| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| integer | The player's ControllerIndex |
+
+**Example**
+
+```lua
+local player1 = Isaac.GetPlayer(0)
+local player2 = Isaac.GetPlayer(1)
+
+LootDeckAPI.GetPlayerControllerIndex(player1) -- Returns 0
+LootDeckAPI.GetPlayerControllerIndex(player2) -- Returns 1
 ```
