@@ -419,3 +419,26 @@ local player2 = Isaac.GetPlayer(1) -- player:GetPlayerType() == PlayerType.PLAYE
 LootDeckAPI.GetPlayerSpriteOffset(player1) -- Returns Vector(0,0)
 LootDeckAPI.GetPlayerSpriteOffset(player2) -- Returns Vector(0,-4)
 ```
+
+## AddActiveCharge
+Gives a charge amount to a given player's active item. The active is selected based on priority of [ActiveSlots](https://moddingofisaac.com/docs/rep/enums/ActiveSlot.html)
+
+**Parameters**
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to give a charge | ✅ |  |
+| value | integer | The amount of charge to add to the active | ✅ | nil |
+| animate | boolean | Plays EffectVariant.BATTERY and SoundEffect.SOUND_BATTERYCHARGE |  | false |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| boolean | True if the charge is successfully added, false if not |
+
+**Example**
+
+```lua
+local player = Isaac.GetPlayer(0) -- player:GetActiveCharge() == 2
+
+LootDeckAPI.AddActiveCharge(player, 1) -- player:GetActiveCharge() == 3
+```
