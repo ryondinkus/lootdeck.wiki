@@ -68,3 +68,42 @@ if tintedRockPosition then
    Isaac.Explode(tintedRockPosition, Isaac.GetPlayer(0), 40)
 end
 ```
+
+## AreTrinketsOnGround
+
+Gets if there are any trinkets currently on the ground.
+
+**Arguments**
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| boolean | Whether or not there are any trinkets on the ground |
+
+**Example**
+```lua
+LootDeckAPI.AreTrinketsOnGround() -- Returns true in a room with trinkets on the ground
+```
+
+## OpenAllDoors
+
+Opens all doors in a room.
+
+**Arguments**
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+| p | [EntityPlayer](https://wofsauge.github.io/IsaacDocs/rep/EntityPlayer.html) | The player to try to open the doors | ✅ |  |
+| force | boolean | Whether or not to force the unlocking of locked doors (regardless of key amount) |  | `true` |
+| revealSecretDoors | boolean | Whether or not to explode secret doors |  | `true` |
+| room | [Room](https://wofsauge.github.io/IsaacDocs/rep/Room.html) | The room to open the doors in |  | `Game():GetRoom()` |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+
+**Example**
+```lua
+LootDeckAPI.OpenAllDoors(Isaac.GetPlayer(0), true, false) -- Opens all doors, forcing the locked ones open and ignoring secret rooms
+```
