@@ -12,4 +12,4 @@
 | Name | Type |
 | --- | --- |
 | initSeed | integer |
-| savedType | string |
+| _type | string |
