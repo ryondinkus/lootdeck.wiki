@@ -26,13 +26,13 @@ Checks if a table contains an element.
 **Arguments**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| t | [Table](https://www.lua.org/pil/2.5.html) | The table to search for the element in | ✅ |
+| t | table | The table to search for the element in | ✅ |
 | element | Any | The element to search for | ✅ |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Boolean](https://www.lua.org/pil/2.2.html) | Whether or not the element was found |
+| boolean | Whether or not the element was found |
 
 **Example**
 ```lua
@@ -50,12 +50,12 @@ Gets the length of an unordered (dictionary-like) table. This is a replacement f
 **Arguments**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| t | [Table](https://www.lua.org/pil/2.5.html) | The table to get the length of | ✅ |
+| t | table | The table to get the length of | ✅ |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Number](https://www.lua.org/pil/2.3.html) | The number of fields in the table |
+| integer | The number of fields in the table |
 
 **Example**
 
@@ -76,12 +76,12 @@ Gets the sign of a number (negative or positive)
 **Arguments**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| x | [Number](https://www.lua.org/pil/2.3.html) | The number to get the sign of | ✅ |
+| x | number | The number to get the sign of | ✅ |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Number](https://www.lua.org/pil/2.3.html) | If the number is negative, it will return `-1`, if it is positive it will return `1`, and if it is 0 it will return `0` |
+| integer | If the number is negative, it will return `-1`, if it is positive it will return `1`, and if it is 0 it will return `0` |
 
 **Example**
 
@@ -100,14 +100,13 @@ Sets a value in a table, supporting dot notation for nested values.
 **Arguments**
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
-| t | [Table](https://www.lua.org/pil/2.5.html) | The table to set the value in | ✅ |
-| key | [String](https://www.lua.org/pil/2.4.html) | The key to set | ✅ |
-| value | Any | The value to set the key to |  | [Nil](https://www.lua.org/pil/2.1.html) |
+| t | table | The table to set the value in | ✅ |
+| key | string | The key to set | ✅ |
+| value | any | The value to set the key to |  | `nil` |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Nil](https://www.lua.org/pil/2.1.html) |  |
 
 **Example**
 
@@ -137,12 +136,12 @@ Checks whether a function is an array-like table.
 **Arguments**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| t | [Table](https://www.lua.org/pil/2.5.html) | The table to check | ✅ |
+| t | table | The table to check | ✅ |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Boolean](https://www.lua.org/pil/2.2.html) | Whether or not the table is an array-like table |
+| boolean | Whether or not the table is an array-like table |
 
 **Example**
 
@@ -170,8 +169,8 @@ Has an equally random chance of running any of the functions that are passed int
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
 | rng | [RNG](https://wofsauge.github.io/IsaacDocs/rep/RNG.html) | An RNG object to choose the function |  | Loot Deck's RNG |
-| shouldDouble | [Boolean](https://www.lua.org/pil/2.2.html) | Whether or not to run the selected function twice |  | `false` |
-| ...functions | [Function](https://www.lua.org/pil/5.html) | Any number of functions to randomly choose from | ✅ |
+| shouldDouble | boolean | Whether or not to run the selected function twice |  | `false` |
+| ...functions | function(): `nil` | Any number of functions to randomly choose from | ✅ |
 
 **Returns**
 | Type | Description |
@@ -208,14 +207,14 @@ Calculates a percentage chance and returns `true` or `false` whether or not a ra
 **Arguments**
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
-| percent | [Number](https://www.lua.org/pil/2.3.html) | A percent chance, normally 0 through 100 | ✅ |
-| max | [Number](https://www.lua.org/pil/2.3.html) | The maximum percentage the `percent` argument |  | 100 |
+| percent | number | A percent chance, normally 0 through 100 | ✅ |
+| max | number | The maximum percentage the `percent` argument |  | 100 |
 | rng | [RNG](https://wofsauge.github.io/IsaacDocs/rep/RNG.html) | An RNG object |  | Loot Deck's RNG |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Boolean](https://www.lua.org/pil/2.2.html) | Whether or not the random number was inside the chance |
+| boolean | Whether or not the random number was inside the chance |
 
 **Example**
 
