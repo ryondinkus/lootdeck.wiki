@@ -83,7 +83,7 @@ assert(LootDeckAPI.LoadKey("anotherCoolMod") == "isSomehowCooler") -- Passes
 
 ## FlattenEntityData
 
-Converts any [entities](https://wofsauge.github.io/IsaacDocs/rep/Entity.html) in a table recursively to a data structure that can be persisted and rehydrated by [RehydrateEntityData](#RehydrateEntityData).
+Converts any [Entity](https://wofsauge.github.io/IsaacDocs/rep/Entity.html) in a table recursively to a data structure that can be persisted and rehydrated by [RehydrateEntityData](#RehydrateEntityData).
 
 **Arguments**
 | Name | Type | Description | Is Required? | 
