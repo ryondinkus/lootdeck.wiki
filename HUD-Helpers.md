@@ -7,9 +7,9 @@ Creates a new [Sprite](https://wofsauge.github.io/IsaacDocs/rep/Sprite.html).
 **Arguments**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| animationPath | [String](https://www.lua.org/pil/2.4.html) | The path to the `.anm2` file | ✅ |
-| spritesheetPath | [String](https://www.lua.org/pil/2.4.html) | The path to a spritesheet to replace |  |
-| animationName | [String](https://www.lua.org/pil/2.4.html) | The name of the animation to start on |  |
+| animationPath | string | The path to the `.anm2` file | ✅ |
+| spritesheetPath | string | The path to a spritesheet to replace |  |
+| animationName | string | The name of the animation to start on |  |
 
 **Returns**
 | Type | Description |
@@ -49,9 +49,9 @@ If `animationContainer` argument is empty, then a new sprite will be created, ot
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
 | animationContainer | [LootCardAnimation](Loot-Deck-Types#lootcardanimation) | A possible existing lootcard animation |  |
-| animationPath | [String](https://www.lua.org/pil/2.4.html) | The path to the `.anm2` file | ✅ |
-| animationName | [String](https://www.lua.org/pil/2.4.html) | The name of the animation to start on |  |
-| callback | [Function](https://www.lua.org/pil/2.6.html)(animationContainer: [LootCardAnimation](Loot-Deck-Types#lootcardanimation)) | Called if the `animationContainer` was empty and was replaced |  |
+| animationPath | string | The path to the `.anm2` file | ✅ |
+| animationName | string | The name of the animation to start on |  |
+| callback | function(animationContainer: [LootCardAnimation](Loot-Deck-Types#lootcardanimation)): `nil` | Called if the `animationContainer` was empty and was replaced |  |
 
 **Returns**
 | Type | Description |
@@ -75,8 +75,8 @@ Starts a lootcard animation.
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
 | lootcardAnimationContainer | [LootCardAnimation](Loot-Deck-Types#lootcardanimation) | An existing lootcard animation | ✅ |
-| lootcardTag | [String](https://www.lua.org/pil/2.4.html) | The tag of the lootcard to play the animation of | ✅ |
-| animationName | [String](https://www.lua.org/pil/2.4.html) | The name of the animation to start on |  |
+| lootcardTag | string | The tag of the lootcard to play the animation of | ✅ |
+| animationName | string | The name of the animation to start on |  |
 
 **Returns**
 | Type | Description |
@@ -95,7 +95,7 @@ Starts a lootcard pickup animation on the player
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
 | p | [EntityPlayer](https://wofsauge.github.io/IsaacDocs/rep/EntityPlayer.html) | The player to play the animation on | ✅ |
-| cardId | [Number](https://www.lua.org/pil/2.3.html) | The id of the lootcard to play the animation of | ✅ |
+| cardId | integer | The id of the lootcard to play the animation of | ✅ |
 
 **Returns**
 | Type | Description |
@@ -114,7 +114,7 @@ Starts a lootcard use animation on the player
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
 | p | [EntityPlayer](https://wofsauge.github.io/IsaacDocs/rep/EntityPlayer.html) | The player to play the animation on | ✅ |
-| cardId | [Number](https://www.lua.org/pil/2.3.html) | The id of the lootcard to play the animation of | ✅ |
+| cardId | integer | The id of the lootcard to play the animation of | ✅ |
 
 **Returns**
 | Type | Description |
