@@ -81,7 +81,7 @@ Gets the sign of a number (negative or positive).
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Sign](Loot-Deck-Enums#sign) | The sign of the input `x` |
+| [SIGN](Loot-Deck-Enums#sign) | The sign of the input `x` |
 
 **Example**
 
