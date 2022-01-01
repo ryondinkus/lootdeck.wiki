@@ -81,7 +81,7 @@ Gets the sign of a number (negative or positive).
 **Returns**
 | Type | Description |
 | --- | --- |
-| integer | If the number is negative, it will return `-1`, if it is positive it will return `1`, and if it is 0 it will return `0` |
+| [Sign](Loot-Deck-Enums#sign) | The sign of the input `x` |
 
 **Example**
 
