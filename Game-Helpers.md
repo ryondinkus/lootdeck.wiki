@@ -125,3 +125,24 @@ Gets if the final boss of the floor has been cleared.
 ```lua
 LootDeckAPI.IsFloorBossKilled() -- Returns true if the final boss of the floor was killed
 ```
+
+## IsInChallenge
+
+Gets if the current run is a certain challenge.
+
+ℹ️ `challengeName` is case sensitive.
+
+**Arguments**
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+| challengeName | string | The name of the challenge to check | ✅ |  |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| boolean | Whether or not the current run is the challenge |
+
+**Example**
+```lua
+LootDeckAPI.IsInChallenge("Gimme the Loot") -- Returns true only in the "Gimme the Loot" challenge
+```
