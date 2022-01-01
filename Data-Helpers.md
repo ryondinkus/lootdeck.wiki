@@ -75,6 +75,7 @@ Gets the value of a key from the saved data.
 | Type | Description |
 | --- | --- |
 | any | The value of the key |
+| `nil` | If the key isn't found or doesn't exist |
 
 **Example**
 ```lua
