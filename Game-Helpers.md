@@ -107,3 +107,21 @@ Opens all doors in a room.
 ```lua
 LootDeckAPI.OpenAllDoors(Isaac.GetPlayer(0), true, false) -- Opens all doors, forcing the locked ones open and ignoring secret rooms
 ```
+
+## IsFloorBossKilled
+
+Gets if the final boss of the floor has been cleared.
+
+**Arguments**
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| boolean | Whether or not the final boss of the floor has been killed |
+
+**Example**
+```lua
+LootDeckAPI.IsFloorBossKilled() -- Returns true if the final boss of the floor was killed
+```
