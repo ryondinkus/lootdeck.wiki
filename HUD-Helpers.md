@@ -89,7 +89,7 @@ LootDeckAPI.StartLootcardAnimation(lootcardAnimation, "theMagician", "Pickup") -
 
 ## PlayLootcardPickupAnimation
 
-Starts a lootcard pickup animation on the player
+Starts a lootcard pickup animation on the player.
 
 **Arguments**
 | Name | Type | Description | Is Required? | 
@@ -108,7 +108,7 @@ LootDeckAPI.PlayLootcardPickupAnimation(Isaac.GetPlayer(0), lootcards.penny.id) 
 
 ## PlayLootcardUseAnimation
 
-Starts a lootcard use animation on the player
+Starts a lootcard use animation on the player.
 
 **Arguments**
 | Name | Type | Description | Is Required? | 
