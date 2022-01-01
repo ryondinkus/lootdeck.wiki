@@ -16,3 +16,55 @@ Gets whether or not there are any alive enemies in the room.
 ```lua
 LootDeckAPI.AreEnemiesInRoom() -- Returns true if in a non-cleared room
 ```
+
+## GetSecretRoomDoorPosition
+
+Gets the position of a still-hidden secret room door.
+
+ℹ️ The doors are found in the order of the [DoorSlot](https://wofsauge.github.io/IsaacDocs/rep/enums/DoorSlot.html) enum, so multiple calls to this function will always return the same door unless the room has changed or a door has been revealed.
+
+**Arguments**
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+| room | [Room](https://wofsauge.github.io/IsaacDocs/rep/Room.html) | The room to check |  | `Game():GetRoom()` |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| [Vector](https://wofsauge.github.io/IsaacDocs/rep/Vector.html) | The position of a found secret room door |
+| `nil` | If no hidden secret room door is found |
+
+**Example**
+```lua
+local secretRoomPosition = LootDeckAPI.GetSecretRoomDoorPosition()
+
+if secretRoomPosition then
+   Isaac.Explode(secretRoomPosition, Isaac.GetPlayer(0), 40)
+end
+```
+
+## GetTintedRockPosition
+
+Gets the position of a tinted rock in the room.
+
+ℹ️ The tinted rocks are found in the order of the grid, so multiple calls to this function will always return the same tinted rock unless the rock has been removed.
+
+**Arguments**
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+| room | [Room](https://wofsauge.github.io/IsaacDocs/rep/Room.html) | The room to check |  | `Game():GetRoom()` |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| [Vector](https://wofsauge.github.io/IsaacDocs/rep/Vector.html) | The position of a tinted rock |
+| `nil` | If no tinted rock is found |
+
+**Example**
+```lua
+local tintedRockPosition = LootDeckAPI.GetTintedRockPosition()
+
+if tintedRockPosition then
+   Isaac.Explode(tintedRockPosition, Isaac.GetPlayer(0), 40)
+end
+```
