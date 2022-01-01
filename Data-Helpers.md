@@ -9,7 +9,7 @@ Saves data to Loot Deck's mod data file.
 **Arguments**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| data | [Table](https://www.lua.org/pil/2.5.html) | The data to save | ✅ |
+| data | table | The data to save | ✅ |
 
 **Returns**
 | Type | Description |
@@ -31,8 +31,8 @@ Loads the currently stored Loot Deck data from the current save's .dat file.
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Table](https://www.lua.org/pil/2.5.html) | The most recently persisted Loot Deck save data |
-| [Nil](https://www.lua.org/pil/2.1.html) | If no data is saved |
+| table | The most recently persisted Loot Deck save data |
+| `nil` | If no data is saved |
 
 **Example**
 ```lua
@@ -48,8 +48,8 @@ Sets a key to a value in the current save data, then persists the changes.
 **Arguments**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| key | [String](https://www.lua.org/pil/2.4.html) | The key to set the value of | ✅ |
-| value | Any | The value to set the key to |  |
+| key | string | The key to set the value of | ✅ |
+| value | any | The value to set the key to |  |
 
 **Returns**
 | Type | Description |
@@ -69,12 +69,12 @@ Gets the value of a key from the saved data.
 **Arguments**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| key | [String](https://www.lua.org/pil/2.4.html) | The key to get the value of | ✅ |
+| key | string | The key to get the value of | ✅ |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| Any | The value of the key |
+| any | The value of the key |
 
 **Example**
 ```lua
@@ -88,12 +88,12 @@ Converts any [entities](https://wofsauge.github.io/IsaacDocs/rep/Entity.html) in
 **Arguments**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| data | [Table](https://www.lua.org/pil/2.5.html) | A table usually containing entities that need to be persisted | ✅ |
+| data | table | A table usually containing entities that need to be persisted | ✅ |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Table](https://www.lua.org/pil/2.5.html) | The original table with all entities' data flattened |
+| table | The original table with all entities' data flattened |
 
 **Example**
 ```lua
@@ -127,17 +127,17 @@ local flattenedData = LootDeckAPI.FlattenEntityData(myData)
 
 Converts any entities flattened by [FlattenEntityData](#FlattenEntityData) back into an [Entity](https://wofsauge.github.io/IsaacDocs/rep/Entity.html). 
 
-:warning: **If the entity does not exist within the current room when this function is called, it will be replaces with [Nil](https://www.lua.org/pil/2.1.html)**
+:warning: **If the entity does not exist within the current room when this function is called, it will be replaces with `nil`**
 
 **Arguments**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| data | [Table](https://www.lua.org/pil/2.5.html) | A table usually containing flattened [entities](https://wofsauge.github.io/IsaacDocs/rep/Entity.html) | ✅ |
+| data | table | A table usually containing flattened entities | ✅ |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Table](https://www.lua.org/pil/2.5.html) | The original table with all entities' data rehydrated |
+| table | The original table with all entities' data rehydrated |
 
 **Example**
 ```lua
