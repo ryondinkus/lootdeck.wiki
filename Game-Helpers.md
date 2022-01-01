@@ -4,7 +4,7 @@ Gets whether or not there are any alive enemies in the room.
 
 **Arguments**
 | Name | Type | Description | Is Required? | Default |
-| --- | --- | --- | :---: |
+| --- | --- | --- | :---: | --- |
 | room | [Room](https://wofsauge.github.io/IsaacDocs/rep/Room.html) | The room to check |  | Game():GetRoom() |
 
 **Returns**
