@@ -1,4 +1,4 @@
-## Sign
+## SIGN
 
 **Properties**
 | Name | Value | Type |
