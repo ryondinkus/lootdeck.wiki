@@ -27,7 +27,7 @@ Checks if a table contains an element.
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
 | t | table | The table to search for the element in | ✅ |
-| element | Any | The element to search for | ✅ |
+| element | any | The element to search for | ✅ |
 
 **Returns**
 | Type | Description |
@@ -175,7 +175,7 @@ Has an equally random chance of running any of the functions that are passed int
 **Returns**
 | Type | Description |
 | --- | --- |
-| Any | The response from the only (or second, if doubled) call of the function |
+| any | The response from the only (or second, if doubled) call of the function |
 
 **Example**
 
