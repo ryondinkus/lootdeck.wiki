@@ -2,7 +2,7 @@ These are general, not Binding of Isaac specific helper functions.
 
 ## ConvertBitSet64ToBitSet128
 
-Converts a BitSet64 to a BitSet128. Used in BOI for [tear flags](https://wofsauge.github.io/IsaacDocs/rep/enums/TearFlags.html)
+Converts a BitSet64 to a BitSet128. Used for converting a [Tear Flag](https://wofsauge.github.io/IsaacDocs/rep/enums/TearFlags.html).
 
 **Arguments**
 | Name | Type | Description | Is Required? | 
@@ -71,7 +71,7 @@ LootDeckAPI.LengthOfTable(ages) -- Returns 3
 
 ## Sign
 
-Gets the sign of a number (negative or positive)
+Gets the sign of a number (negative or positive).
 
 **Arguments**
 | Name | Type | Description | Is Required? | 
