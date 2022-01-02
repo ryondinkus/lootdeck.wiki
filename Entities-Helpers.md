@@ -1,6 +1,6 @@
 These are helper functions that relate to entities other than pickups and players.
 ## ClearChosens
-Helper function for using FindRandomEnemy with noDupes. Resets chosen enemy counter in case of multiple FindRandomEnemy calls, for example with The Tower card.
+Helper function for using [FindRandomEnemy] with noDupes. Resets chosen enemy counter in case of multiple FindRandomEnemy calls, for example with The Tower card.
 
 **Parameters**
 | Name | Type | Description | Is Required? | 
@@ -116,4 +116,23 @@ end, function(player)
     Isaac.Spawn(EntityType.ENTITY_EFFECT, EffectVariant.PLAYER_CREEP_LEMON_MISHAP, 0, player.Position, Vector.Zero, nil)
 end)
 -- this function spawns a poof on the player 5 times every second, then makes a Lemon Mishap piss puddle on the ground
+```
+
+## ClearStaggerSpawn
+Helper for [StaggerSpawn]. Call it manually after StaggerSpawn is complete to clear the relevant data tags off the player.
+
+**Parameters**
+| Name | Type | Description | Is Required? |
+| --- | --- | --- | :---: |
+| tag | [String](https://www.lua.org/pil/2.4.html) | The string name for the data tags to remove. This will be the same as `key` in `StaggerSpawn` | ✅ |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| [Nil](https://www.lua.org/pil/2.1.html) |  |
+
+**Example**
+```lua
+LootDeckAPI.StaggerSpawn("eggs")
+-- this function clears out the StaggerSpawn data tags from the previous example
 ```
