@@ -1,6 +1,6 @@
 These are helper functions that relate to entities other than pickups and players.
 ## ClearChosens
-Helper function for using [FindRandomEnemy] with noDupes. Resets chosen enemy counter in case of multiple FindRandomEnemy calls, for example with The Tower card.
+Helper function for using [FindRandomEnemy](#FindRandomEnemy) with noDupes. Resets chosen enemy counter in case of multiple FindRandomEnemy calls, for example with The Tower card.
 
 **Parameters**
 | Name | Type | Description | Is Required? | 
@@ -119,7 +119,7 @@ end)
 ```
 
 ## ClearStaggerSpawn
-Helper for [StaggerSpawn]. Call it manually after StaggerSpawn is complete to clear the relevant data tags off the player.
+Helper for [StaggerSpawn](#StaggerSpawn). Call it manually after StaggerSpawn is complete to clear the relevant data tags off the player.
 
 **Parameters**
 | Name | Type | Description | Is Required? |
