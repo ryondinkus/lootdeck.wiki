@@ -143,12 +143,11 @@ Runs a given function on each entity in the room.
 **Parameters**
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
-| callback([Entity](https://moddingofisaac.com/docs/rep/Entity.html) entity) | [Function](https://www.lua.org/pil/5.html) | The function to run on each entity. Takes the currently selected entity as a parameter | ✅ |
+| callback( [Entity](https://moddingofisaac.com/docs/rep/Entity.html) entity ) | [Function](https://www.lua.org/pil/5.html) | The function to run on each entity. Takes the currently selected entity as a parameter | ✅ |
 | entityType | [EntityType](https://moddingofisaac.com/docs/rep/enums/EntityType.html) | Only runs the function on entities of this Type |  | nil |
 | entityVariant | integer | Only runs the function on entities of this Variant |  | nil |
 | entitySubType | integer | Only runs the function on entities of this SubType |  | nil |
-| extraFilters([Entity](https://moddingofisaac.com/docs/rep/Entity.html) entity) | [Function](https://www.lua.org/pil/5.html) | A function to filter out enemies that meet a certain condition. Return true for the enemy to be included, false if not. |  | nil |
-
+| extraFilters( [Entity](https://moddingofisaac.com/docs/rep/Entity.html) entity ) | [Function](https://www.lua.org/pil/5.html) | A function to filter out enemies that meet a certain condition. Return true for the enemy to be included, false if not. |  | nil |
 
 **Returns**
 | Type | Description |
@@ -163,4 +162,24 @@ end, nil, nil, nil, function(entity)
     entity:HasFullHealth
 end)
 -- this function kills all entities in the room that are at full health.
+```
+
+## RemoveHitFamiliars
+Removes all familiars of a given Variant with a given tag. Used for removing Holy Shield familiars granted by Holy Card after taking 1 hit.
+
+**Parameters**
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+| id | [FamiliarVariant](https://moddingofisaac.com/docs/rep/enums/FamiliarVariant.html) | The familiar variant to remove |  | nil |
+| hitTag | [String](https://www.lua.org/pil/2.4.html) | Familiars with this data tag will be removed | ✅ |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| [Nil](https://www.lua.org/pil/2.1.html) |  |
+
+**Example**
+```lua
+LootDeckAPI.ForEachEntityInRoom(FamiliarVariant.BROTHER_BOBBY, "eggs")
+-- this function removes all Brother Bobby familiars who have been tagged with "eggs"
 ```
