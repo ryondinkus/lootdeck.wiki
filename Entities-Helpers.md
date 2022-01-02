@@ -136,3 +136,31 @@ Helper for [StaggerSpawn](#StaggerSpawn). Call it manually after StaggerSpawn is
 LootDeckAPI.StaggerSpawn("eggs")
 -- this function clears out the StaggerSpawn data tags from the previous example
 ```
+
+## ForEachEntityInRoom
+Runs a given function on each entity in the room.
+
+**Parameters**
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+| callback([Entity](https://moddingofisaac.com/docs/rep/Entity.html) entity) | [Function](https://www.lua.org/pil/5.html) | The function to run on each entity. Takes the currently selected entity as a parameter | ✅ |
+| entityType | [EntityType](https://moddingofisaac.com/docs/rep/enums/EntityType.html) | Only runs the function on entities of this Type |  | nil |
+| entityVariant | integer | Only runs the function on entities of this Variant |  | nil |
+| entitySubType | integer | Only runs the function on entities of this SubType |  | nil |
+| extraFilters([Entity](https://moddingofisaac.com/docs/rep/Entity.html) entity) | [Function](https://www.lua.org/pil/5.html) | A function to filter out enemies that meet a certain condition. Return true for the enemy to be included, false if not. |  | nil |
+
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| [Nil](https://www.lua.org/pil/2.1.html) |  |
+
+**Example**
+```lua
+LootDeckAPI.ForEachEntityInRoom(function(entity) 
+    entity:Kill()
+end, nil, nil, nil, function(entity)
+    entity:HasFullHealth
+end)
+-- this function kills all entities in the room that are at full health.
+```
