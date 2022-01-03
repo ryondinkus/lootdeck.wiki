@@ -180,6 +180,78 @@ Removes all familiars of a given Variant with a given tag. Used for removing Hol
 
 **Example**
 ```lua
-LootDeckAPI.ForEachEntityInRoom(FamiliarVariant.BROTHER_BOBBY, "eggs")
+LootDeckAPI.RemoveHitFamiliars(FamiliarVariant.BROTHER_BOBBY, "eggs")
 -- this function removes all Brother Bobby familiars who have been tagged with "eggs"
+```
+
+## Spawn
+A custom Spawn() function we use for pickups spawned by Loot Cards. Pickups spawned with this function won't be rerolled into Loot Cards when playing the "Gimme The Loot" challenge.
+
+**Parameters**
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+| type | [EntityType](https://moddingofisaac.com/docs/rep/enums/EntityType.html) | The type of entity to spawn | ✅ |
+| variant | integer | The variant of entity to spawn |  | nil |
+| subType | integer | The subtype of entity to spawn |  | nil |
+| position | [Vector](https://moddingofisaac.com/docs/rep/Vector.html) | The position for the entity to spawn at | ✅ |
+| velocity | [Vector](https://moddingofisaac.com/docs/rep/Vector.html) | The velocity for the entity to spawn at | ✅ |
+| spawner | [Entity](https://moddingofisaac.com/docs/rep/Entity.html) | The spawner of the entity, if any |  | nil |
+| seed | int | The seed for spawning the entity |  | nil |
+
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| [Entity](https://moddingofisaac.com/docs/rep/Entity.html) | The spawned entity |
+
+**Example**
+```lua
+LootDeckAPI.Spawn(EntityType.ENTITY_PICKUP, PickupVariant.PICKUP_COIN, CoinSubType.COIN_PENNY, Isaac.GetPlayer(0).Position, Vector.Zero)
+-- this function spawns a penny at the players position, even during the "Gimme The Loot" challenge
+```
+
+## SpawnEntity
+Used for basic loot cards that spawn entities. Can specify the amount and any special effects that come with the spawn
+
+**Parameters**
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player spawning the entity | ✅ |
+| spawnType | [EntityType](https://moddingofisaac.com/docs/rep/enums/EntityType.html) | The type of entity to spawn | ✅ |
+| spawnVariant | integer | The variant of entity to spawn |  | nil |
+| spawnSubtype | integer | The subtype of entity to spawn |  | nil |
+| uses | integer | The amount of entities to spawn |  | 1 |
+| position | [Vector](https://moddingofisaac.com/docs/rep/Vector.html) | The position for the entity to spawn at |  | p.Position |
+| sound | [SoundEffect](https://moddingofisaac.com/docs/rep/enums/SoundEffect.html) | The SFX to play on spawn |  | nil |
+| effect | [EffectVariant](https://moddingofisaac.com/docs/rep/enums/EffectVariant.html) | The effect to create on spawn |  | nil |
+| effectAmount | integer | The amount of effects to create |  | 1 |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| [Table](https://www.lua.org/pil/2.5.html) | A table with two sub-tables. Table 1 has a list of spawned [EffectVariants](https://moddingofisaac.com/docs/rep/enums/EffectVariant.html), and Table 2 has a list of spawned [Entities](https://moddingofisaac.com/docs/rep/Entity.html). |
+
+**Example**
+```lua
+LootDeckAPI.SpawnEntity(Isaac.GetPlayer(0), EntityType.ENTITY_PICKUP, PickupVariant.PICKUP_TAROTCARD, Card.CARD_FOOL, 10, SoundEffect.SOUND_FART, EffectVariant.POOP_EXPLOSION, 2)
+-- This function spawns 10 fool cards, plays a fart sound, and creates 2 poop explosions
+```
+
+## GetEntityByInitSeed
+Given an InitSeed, finds an entity in the room with a matching InitSeed.
+
+**Parameters**
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+| initSeed | integer | The InitSeed of the desired entity | ✅ |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| [Entity](https://moddingofisaac.com/docs/rep/Entity.html) | The entity with the matching InitSeed |
+| [Nil](https://www.lua.org/pil/2.1.html) | If no entities with the desired InitSeed are found |
+
+**Example**
+```lua
+LootDeckAPI.GetEntityByInitSeed(94325761) -- returns the entity with the InitSeed 94325761, if any
 ```
