@@ -121,7 +121,7 @@ Checks if a given player is a certain PlayerType, or if they have a subplayer of
 | Type | Description |
 | --- | --- |
 | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player or subplayer of the given type |
-| nil | If neither the player nor subplayer are of the given type |
+| `nil` | If neither the player nor subplayer are of the given type |
 
 **Example**
 
@@ -192,9 +192,9 @@ Triggers a Holy Mantle effect, creating the mantle poof + sound effect and addin
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
 | player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to trigger the Holy Mantle effect on | ✅ |
-| sfx | [SoundEffect](https://moddingofisaac.com/docs/rep/enums/SoundEffect.html) | The SoundEffect to play |  | SoundEffect.SOUND_HOLY_MANTLE |
-| effectVariant | [EffectVariant](https://moddingofisaac.com/docs/rep/enums/EffectVariant.html) | The EffectVariant to play on the player |  | EffectVariant.POOF02 |
-| effectSubType | int | The subtype of the above EffectVariant |  | 11 |
+| sfx | [SoundEffect](https://moddingofisaac.com/docs/rep/enums/SoundEffect.html) | The SoundEffect to play |  | [`SoundEffect.SOUND_HOLY_MANTLE`](https://wofsauge.github.io/IsaacDocs/rep/enums/SoundEffect.html#SOUND_HOLY_MANTLE) |
+| effectVariant | [EffectVariant](https://moddingofisaac.com/docs/rep/enums/EffectVariant.html) | The EffectVariant to play on the player |  | [`EffectVariant.POOF02`](https://wofsauge.github.io/IsaacDocs/rep/enums/EffectVariant.html#POOF02) |
+| effectSubType | int | The subtype of the above EffectVariant |  | `11` |
 
 **Returns**
 | Type | Description |
@@ -213,11 +213,11 @@ LootDeckAPI.HolyMantleEffect(player, SoundEffect.SOUND_FART, EffectVariant.BOMB_
 This function is intended to be run every frame via MC_POST_PLAYER_UPDATE, and revives the given player after they die.
 
 **Parameters**
-| Name | Type | Description | Is Required? | Default |
-| --- | --- | --- | :---: | --- |
+| Name | Type | Description | Is Required? |
+| --- | --- | --- | :---: |
 | player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to revive | ✅ |
 | tag | string | Name of a data tag to attach to the player, usually the tag of the item or card associated with the revive effect | ✅ |
-| callback | function | The function to be run on player revival, if any |  | nil |
+| callback | function | The function to be run on player revival |  |
 
 **Returns**
 | Type | Description |
@@ -292,10 +292,10 @@ end)
 Runs a given function on every player in the room. Optionally, can run on players who are only holding a specific item.
 
 **Parameters**
-| Name | Type | Description | Is Required? | Default |
-| --- | --- | --- | :---: | --- |
-| callback | function(p) | The function to run on every player. p refers to the player, and is optional. | ✅ |  |
-| collectibleId | [CollectibleType](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) | The collectible that the player must have for the function to run |  | nil |
+| Name | Type | Description | Is Required? |
+| --- | --- | --- | :---: |
+| callback | function(p) | The function to run on every player. p refers to the player, and is optional. | ✅ |
+| collectibleId | [CollectibleType](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) | The collectible that the player must have for the function to run |  |
 
 **Returns**
 | Type | Description |
@@ -320,12 +320,12 @@ Given a player, returns their starting items. Does not work on Eden, Tainted Ede
 **Parameters**
 | Name | Type | Description | Is Required? |
 | --- | --- | --- | :---: |
-| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check for running the function | ✅ |
+| player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check for running the function | ✅ |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| Table | A table of [CollectibleTypes](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) that the player starts with |
+| table | A table of [CollectibleTypes](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) that the player starts with |
 
 **Example**
 
@@ -341,17 +341,17 @@ Gets a list all of the item IDs in a given player's inventory, in order of ID.
 **Parameters**
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
-| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |  |
-| blacklist | Table | A list of [CollectibleTypes](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) to not include in the inventory table |  | nil |
-| ignoreId | integer | An Id of a single [CollectibleType](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) to not include in the inventory table |  | nil |
-| ignoreActives | boolean | Active items will not be included in the inventory table |  | false |
-| ignoreStartingItems | boolean | Character starting items will not be included in the inventory table. Doesn't work with Eden, Tainted Eden, or modded characters |  | false |
-| ignoreQuestItems | boolean | Quest items will not be included in the inventory table |  | false |
+| player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |  |
+| blacklist | Table | A list of [CollectibleTypes](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) to not include in the inventory table |  |  |
+| ignoreId | integer | An Id of a single [CollectibleType](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) to not include in the inventory table |  |  |
+| ignoreActives | boolean | Active items will not be included in the inventory table |  | `false` |
+| ignoreStartingItems | boolean | Character starting items will not be included in the inventory table. Doesn't work with Eden, Tainted Eden, or modded characters |  | `false` |
+| ignoreQuestItems | boolean | Quest items will not be included in the inventory table |  | `false` |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| Table | A list of collectible IDs |
+| table | A list of collectible IDs |
 
 **Example**
 
@@ -370,12 +370,12 @@ Gets a random item ID from a given player's inventory.
 **Parameters**
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
-| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |  |
-| blacklist | Table | A list of [CollectibleTypes](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) to not include in the selection |  | nil |
-| ignoreId | integer | An Id of a single [CollectibleType](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) to not include in the selection |  | nil |
-| ignoreActives | boolean | Active items will not be selected |  | false |
-| ignoreStartingItems | boolean | Character starting items will not be selected. Doesn't work with Eden, Tainted Eden, or modded characters |  | false |
-| ignoreQuestItems | boolean | Quest items will not be selected |  | false |
+| player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |  |
+| blacklist | table | A list of [CollectibleTypes](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) to not include in the selection |  |  |
+| ignoreId | integer | An Id of a single [CollectibleType](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) to not include in the selection |  |  |
+| ignoreActives | boolean | Active items will not be selected |  | `false` |
+| ignoreStartingItems | boolean | Character starting items will not be selected. Doesn't work with Eden, Tainted Eden, or modded characters |  | `false` |
+| ignoreQuestItems | boolean | Quest items will not be selected |  | `false` |
 
 **Returns**
 | Type | Description |
@@ -397,7 +397,7 @@ Finds the sprite offset of a given player relative to their position (flying off
 **Parameters**
 | Name | Type | Description | Is Required? |
 | --- | --- | --- | :---: |
-| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |
+| player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |
 
 **Returns**
 | Type | Description |
@@ -420,9 +420,9 @@ Gives a charge amount to a given player's active item. The active is selected ba
 **Parameters**
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
-| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to give a charge | ✅ |  |
+| player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to give a charge | ✅ |  |
 | value | integer | The amount of charge to add to the active | ✅ |  |
-| animate | boolean | Plays EffectVariant.BATTERY and SoundEffect.SOUND_BATTERYCHARGE |  | false |
+| animate | boolean | Plays EffectVariant.BATTERY and SoundEffect.SOUND_BATTERYCHARGE |  | `false` |
 
 **Returns**
 | Type | Description |
@@ -443,7 +443,7 @@ Returns the ControllerIndex of a given player
 **Parameters**
 | Name | Type | Description | Is Required? |
 | --- | --- | --- | :---: |
-| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |
+| player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |
 
 **Returns**
 | Type | Description |
