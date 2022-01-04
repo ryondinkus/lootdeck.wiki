@@ -264,7 +264,7 @@ This function is intended to be run every frame via MC_POST_PEFFECT_UPDATE. It a
 | --- | --- | --- | :---: |
 | player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check for running the function | ✅ |
 | collectibleId | [CollectibleType](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) | The item that the player must have for the function to run | ✅ |
-| initialize | function | A function that runs when the effect is first triggered | ✅ |
+| initialize | function(player: [EntityPlayer](https://wofsauge.github.io/IsaacDocs/rep/EntityPlayer.html)) | A function that runs when the effect is first triggered | ✅ |
 | callback | function | A function that runs every frame after being triggered | ✅ |
 | tag | string | Name of a data tag to attach to the player, usually the tag of the item or card associated with the revive effect | ✅ |
 
@@ -294,7 +294,7 @@ Runs a given function on every player in the room. Optionally, can run on player
 **Parameters**
 | Name | Type | Description | Is Required? |
 | --- | --- | --- | :---: |
-| callback | function(p) | The function to run on every player. p refers to the player, and is optional. | ✅ |
+| callback | function(player: [EntityPlayer](https://wofsauge.github.io/IsaacDocs/rep/EntityPlayer.html), playerData: table) | The function to run on every player. p refers to the player, and is optional. | ✅ |
 | collectibleId | [CollectibleType](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) | The collectible that the player must have for the function to run |  |
 
 **Returns**
