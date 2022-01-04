@@ -51,7 +51,7 @@ If `animationContainer` argument is empty, then a new sprite will be created, ot
 | animationContainer | [LootCardAnimation](Loot-Deck-Types#lootcardanimation) | A possible existing lootcard animation |  |
 | animationPath | string | The path to the `.anm2` file | ✅ |
 | animationName | string | The name of the animation to start on |  |
-| callback | function(animationContainer: [LootCardAnimation](Loot-Deck-Types#lootcardanimation)): `nil` | Called if the `animationContainer` was empty and was replaced |  |
+| callback | function(animationContainer: [LootCardAnimation](Loot-Deck-Types#lootcardanimation)) | Called if the `animationContainer` was empty and was replaced |  |
 
 **Returns**
 | Type | Description |
