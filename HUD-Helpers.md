@@ -94,7 +94,7 @@ Starts a lootcard pickup animation on the player.
 **Arguments**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| p | [EntityPlayer](https://wofsauge.github.io/IsaacDocs/rep/EntityPlayer.html) | The player to play the animation on | ✅ |
+| player | [EntityPlayer](https://wofsauge.github.io/IsaacDocs/rep/EntityPlayer.html) | The player to play the animation on | ✅ |
 | cardId | integer | The id of the lootcard to play the animation of | ✅ |
 
 **Returns**
@@ -113,7 +113,7 @@ Starts a lootcard use animation on the player.
 **Arguments**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| p | [EntityPlayer](https://wofsauge.github.io/IsaacDocs/rep/EntityPlayer.html) | The player to play the animation on | ✅ |
+| player | [EntityPlayer](https://wofsauge.github.io/IsaacDocs/rep/EntityPlayer.html) | The player to play the animation on | ✅ |
 | cardId | integer | The id of the lootcard to play the animation of | ✅ |
 
 **Returns**
