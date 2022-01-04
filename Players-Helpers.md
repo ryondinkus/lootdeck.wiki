@@ -1,23 +1,23 @@
 These are helper functions that relate to players.
-## IsSoulHeartFarty
+## IsSoulHeartBart
 Check if given player is a character who can only gain Soul Hearts or Black Hearts. Does not work on modded characters.
 
 **Parameters**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |
+| player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Boolean](https://www.lua.org/pil/2.2.html) | True if the player can only gain Soul/Black Hearts, false otherwise |
+| boolean | True if the player can only gain Soul/Black Hearts, false otherwise |
 
 **Example**
 
 ```lua
 local player = Isaac.GetPlayer(0) -- player:GetPlayerType() == PlayerType.PLAYER_XXX
 
-LootDeckAPI.IsSoulHeartFarty(player) -- Returns true
+LootDeckAPI.IsSoulHeartBart(player) -- Returns true
 ```
 
 ## RemoveMaxHearts
@@ -27,12 +27,11 @@ Removes a given number of heart containers from a given player. Removes Soul Hea
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
 | player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to remove heart containers from | ✅ |
-| hpValue | integer | The amount of heart containers to remove (1 unit = 1 half container) | ✅ |
+| hp | integer | The amount of heart containers to remove (1 unit = 1 half container) | ✅ |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| nil |  |
 
 **Example**
 ```lua
@@ -47,7 +46,7 @@ Returns the amount of Heart Containers a player has. If the player can only get 
 **Parameters**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |
+| player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |
 
 **Returns**
 | Type | Description |
@@ -70,7 +69,7 @@ Given a player and an amount of Heart Containers to add, determines how many con
 **Parameters**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |
+| player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |
 | hp | integer | The amount of health being added (1 unit = 1 half container) | ✅ |
 
 **Returns**
@@ -94,13 +93,12 @@ Adds a given amount of Heart Containers to a given player. These heart container
 **Parameters**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to add health to | ✅ |
+| player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to add health to | ✅ |
 | hp | integer | The amount of heart containers being added (1 unit = 1 half container) | ✅ |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| nil |  |
 
 **Example**
 
@@ -145,15 +143,14 @@ Deals "self-damage" to a given player, which ignores invincibility frames and do
 **Parameters**
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
-| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to deal damage to | ✅ |
-| dmg | integer | The amount of damage to deal (1 unit = 1 half heart) | ✅ |
-| canKill | boolean | Damage will be able to kill the player |  | false |
-| prioritizeRedHearts | boolean | Damage dealt will prioritize Red Hearts over Soul Hearts if the player has both |  | false |
+| player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to deal damage to | ✅ |
+| damage | integer | The amount of damage to deal (1 unit = 1 half heart) | ✅ |
+| canKill | boolean | Damage will be able to kill the player |  | `false` |
+| prioritizeRedHearts | boolean | Damage dealt will prioritize Red Hearts over Soul Hearts if the player has both |  | `false` |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| nil |  |
 
 **Example**
 
