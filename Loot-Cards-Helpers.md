@@ -67,7 +67,7 @@ For creating a basic loot card that uses another active item's effect.
 | --- | --- | --- | :---: | --- |
 | p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to run the effect on | ✅ |  |
 | itemEffect | [CollectibleType](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) | The item's effect to mimic | ✅ |  |
-| sfx | [SoundEffect](https://moddingofisaac.com/docs/rep/enums/SoundEffect.html) | The sound effect to play on use |  | nil |
+| sfx | [SoundEffect](https://moddingofisaac.com/docs/rep/enums/SoundEffect.html) | The sound effect to play on use |  |  |
 
 **Returns**
 | Type | Description |
@@ -90,7 +90,7 @@ For creating a basic loot card that gives an item on use. Used primarily for car
 | --- | --- | --- | :---: | --- |
 | p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to grant the item to | ✅ |  |
 | itemID | [CollectibleType](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) | The ID of the item to grant | ✅ |  |
-| sfx | [SoundEffect](https://moddingofisaac.com/docs/rep/enums/SoundEffect.html) | The sound effect to play on use |  | nil |
+| sfx | [SoundEffect](https://moddingofisaac.com/docs/rep/enums/SoundEffect.html) | The sound effect to play on use |  |  |
 
 **Returns**
 | Type | Description |
@@ -112,10 +112,10 @@ Plays an error sound and spawns an object. Used for consolation effects if a Loo
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
 | p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to spawn the item near | ✅ |  |
-| type | integer | The type of object to spawn |  | `nil` |
-| variant | integer | The variant of object to spawn |  | `nil` |
-| subtype | integer | The subtype of object to spawn |  | `nil` |
-| uses | integer | The amount of objects to spawn |  | `nil` |
+| type | integer | The type of object to spawn |  |  |
+| variant | integer | The variant of object to spawn |  |  |
+| subtype | integer | The subtype of object to spawn |  |  |
+| uses | integer | The amount of objects to spawn |  |  |
 
 **Returns**
 | Type | Description |
