@@ -111,8 +111,8 @@ callbacks = {
      },
      -- Additional callbacks get listed in no particular order
      {
-        ModCallbacks.MC_POST_NEW_ROOM, -- The enumeration for the callback to use
-        MC_POST_NEW_ROOM, -- The function to run on the callback
+        ModCallbacks.MC_POST_NEW_ROOM,
+        MC_POST_NEW_ROOM
      },
 }
 ```
