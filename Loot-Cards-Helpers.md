@@ -6,7 +6,7 @@ Returns the ID of a random Loot Card.
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
 | includeHolos | boolean | If true, include the IDs of Holographic Loot Cards in the selection |  | `false` |
-| rng | [RNG](https://moddingofisaac.com/docs/rep/RNG.html) | An RNG object for determining the selected Loot Card | ✅ |
+| rng | [RNG](https://moddingofisaac.com/docs/rep/RNG.html) | An RNG object for determining the selected Loot Card | ✅ |  |
 
 **Returns**
 | Type | Description |
@@ -24,9 +24,9 @@ LootDeckAPI.GetWeightedLootCardId(true, RNG()) -- returns any integer between A 
 Given the ID of a Loot Card, returns the Loot Card object associated with it.
 
 **Parameters**
-| Name | Type | Description | Is Required? | 
-| --- | --- | --- | :---: |
-| id | integer | The ID associated with the desired Loot Card object | ✅ |
+| Name | Type | Description | Is Required? | Default |
+| --- | --- | --- | :---: | --- |
+| id | integer | The ID associated with the desired Loot Card object | ✅ |  |
 
 **Returns**
 | Type | Description |
