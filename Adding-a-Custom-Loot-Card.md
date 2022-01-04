@@ -1,55 +1,16 @@
-The Loot Deck API offers a single function to add a new loot card. The cool part is, adding one loot card through the API adds _two_ new loot cards: a regular loot card, __and__ a ✨holographic✨ loot card.
+The process for making a Loot Card is very similar to the process for making a normal card, but with a few extra steps to make sure our mod recognizes your custom card as a Loot Card.
 
-1. Make sure your mod is named so that it will be loaded **_after_** the Loot Deck mod.
+## Mod Folder Setup
 
-2. To register a card with Loot Deck, see the example code:
+Your mod folder should be set up mostly the same as usual, with a couple differences to ensure it works with our API.
 
-```lua
--- These are all of the translations for your card's name
-local Names = {
-    en_us = "Cool New Loot Card",
-    spa = "Genial Nueva Tarjeta de Botín"
-}
+1. In `metadata.xml`, change the `<name>` tag to something that comes after `Loot Deck` alphabetically. This will make it so that our mod loads first. Since the game loads mods that start with capital letters first, a good way to ensure this is to make your mod name all lowercase.
 
--- This is the main (normally English) name for your card
-local Name = Names.en_us
+2. In `resources/gfx/ui/`, create a folder called `lootcard_fronts`. This is where you'll store the .PNGs for your Loot Card fronts.
 
--- This is a unique identifier for your card, usually a camel case representation of your card's name
-local Tag = "coolNewLootCard"
+## pocketitems.xml
 
--- This is the id of your card
-local Id = Isaac.GetCardIdByName(Name)
-
--- This is the weight of your card, used to change how often the loot card will be naturally spawned
-local Weight = 1
-local Descriptions = {
-    en_us = "Is cooler than Lost Soul.",
-    spa = "Is cooler than Lost Soul."
-}
-
-local function MC_USE_CARD(_, c, p)
-	print("poggie woggie")
-end
-
-LootDeckAPI.RegisterLootCard({
-    Name = Name,
-    Names = Names,
-    Tag = Tag,
-	Id = Id,
-    Weight = Weight,
-	Descriptions = Descriptions,
-    callbacks = {
-        {
-            ModCallbacks.MC_USE_CARD,
-            MC_USE_CARD,
-            Id,
-            true
-        }
-    }
-})
-```
-
-3. Add two new cards to `content/pocketitems.xml`. One should be your regular loot card, and one should be the holographic version of it.
+Add two new cards to `content/pocketitems.xml`. One should be your regular loot card, and one should be the holographic version of it.
 
 ```xml
 <pocketitems>
@@ -73,7 +34,64 @@ LootDeckAPI.RegisterLootCard({
 ```
 
 A few things to note:
+- The `name` of each of your cards should be the same, but the `hud` attribute should be `Holographic {{normal_card_name}}`
+- The `type` attribute must always be `"special"`
 - Your normal card should have the attribute `pickup` set to `904` and your holographic card should be set to `905`
-- The names of each of your cards should be the same, but the `hud` attribute should be `Holographic {{normal_card_name}}`
 
+## LUA
+
+The Loot Deck API offers a single function to add a new loot card. The cool part is, adding one loot card through the API adds _two_ new loot cards: a regular loot card, __and__ a ✨holographic✨ loot card.
+
+To register a card with Loot Deck, see the example code below.
+
+```lua
+-- These are all of the translations for your card's name
+local Names = {
+    en_us = "Cool New Loot Card",
+    spa = "Genial Nueva Tarjeta de Botín"
+}
+
+-- This is the main (normally English) name for your card
+local Name = Names.en_us
+
+-- This is a unique identifier for your card, usually a camel case representation of your card's name
+local Tag = "coolNewLootCard"
+
+-- This is the id of your card
+local Id = Isaac.GetCardIdByName(Name)
+
+-- This is the weight of your card, used to change how often the loot card will be naturally spawned
+local Weight = 1
+
+-- These are the EID descriptions for your card. As with names, you can add multiple translations.
+local Descriptions = {
+    en_us = "Is cooler than Lost Soul.",
+    spa = "Is cooler than Lost Soul."
+}
+
+-- This is where all of the functions specific to your card effect go
+local function MC_USE_CARD(_, c, p)
+	print("poggie woggie")
+end
+
+-- Finally, create a table that stores all of your card's attributes and functions in this structure
+table = {
+    Name = Name,
+    Names = Names,
+    Tag = Tag,
+    Id = Id,
+    Weight = Weight,
+    Descriptions = Descriptions,
+    callbacks = {
+        {
+            ModCallbacks.MC_USE_CARD,
+            MC_USE_CARD,
+            Id,
+            true
+        }
+    }
+}
+
+LootDeckAPI.RegisterLootCard(table)
+```
 4. 
