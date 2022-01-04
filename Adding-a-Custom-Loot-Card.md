@@ -113,7 +113,7 @@ callbacks = {
      {
         ModCallbacks.MC_POST_NEW_ROOM,
         MC_POST_NEW_ROOM
-     },
+     }
 }
 ```
 
