@@ -5,7 +5,7 @@ Returns the ID of a random Loot Card.
 **Parameters**
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
-| includeHolos | [Boolean](https://www.lua.org/pil/2.2.html) | If true, include the IDs of Holographic Loot Cards in the selection |  | False |
+| includeHolos | boolean | If true, include the IDs of Holographic Loot Cards in the selection |  | `false` |
 | rng | [RNG](https://moddingofisaac.com/docs/rep/RNG.html) | An RNG object for determining the selected Loot Card | ✅ |
 
 **Returns**
@@ -31,7 +31,7 @@ Given the ID of a Loot Card, returns the Loot Card object associated with it.
 **Returns**
 | Type | Description |
 | --- | --- |
-| Card | The Loot Card object associated with the given ID |
+| [LootCard](Loot-Deck-Types#lootcard) | The Loot Card object associated with the given ID |
 
 **Example**
 
@@ -50,7 +50,7 @@ Given a Loot Card ID, returns whether or not the card is holographic.
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Boolean](https://www.lua.org/pil/2.2.html) | Returns true if the given Loot Card is holographic, false if not |
+| boolean | Returns true if the given Loot Card is holographic, false if not |
 
 **Example**
 
@@ -72,7 +72,6 @@ For creating a basic loot card that uses another active item's effect.
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Nil](https://www.lua.org/pil/2.1.html) |  |
 
 **Example**
 
@@ -96,7 +95,6 @@ For creating a basic loot card that gives an item on use. Used primarily for car
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Nil](https://www.lua.org/pil/2.1.html) |  |
 
 **Example**
 
@@ -114,15 +112,14 @@ Plays an error sound and spawns an object. Used for consolation effects if a Loo
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
 | p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to spawn the item near | ✅ |  |
-| type | integer | The type of object to spawn |  | nil |
-| variant | integer | The variant of object to spawn |  | nil |
-| subtype | integer | The subtype of object to spawn |  | nil |
-| uses | integer | The amount of objects to spawn |  | nil |
+| type | integer | The type of object to spawn |  | `nil` |
+| variant | integer | The variant of object to spawn |  | `nil` |
+| subtype | integer | The subtype of object to spawn |  | `nil` |
+| uses | integer | The amount of objects to spawn |  | `nil` |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Nil](https://www.lua.org/pil/2.1.html) |  |
 
 **Example**
 
