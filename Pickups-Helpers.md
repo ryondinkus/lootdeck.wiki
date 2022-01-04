@@ -72,11 +72,11 @@ Used for handling collision logic with a custom coin pickup. Meant to run every 
 **Parameters**
 | Name | Type | Description | Is Required? |
 | --- | --- | --- | :---: |
-| pi | [EntityPickup](https://moddingofisaac.com/docs/rep/EntityPickup.html) | The pickup being collided with | ✅ |
-| e | [Entity](https://moddingofisaac.com/docs/rep/Entity.html) | The entity colliding with the pickup | ✅ |
-| amount | integer | The amount of coins to add on pickup | ✅ |
+| pickup | [EntityPickup](https://moddingofisaac.com/docs/rep/EntityPickup.html) | The pickup being collided with | ✅ |
+| collidingEntity | [Entity](https://moddingofisaac.com/docs/rep/Entity.html) | The entity colliding with the pickup | ✅ |
+| numberOfCoins | integer | The amount of coins to add on pickup | ✅ |
 | sfx | [SoundEffect](https://moddingofisaac.com/docs/rep/enums/SoundEffect.html) | The sound effect to play on pickup |  |
-| isFinished | function | A custom function to run on pickup (when the collision is finished) |  |
+| isFinished | function(player: [EntityPlayer](https://wofsauge.github.io/IsaacDocs/rep/EntityPlayer.html)) | A custom function to run on pickup (when the collision is finished) |  |
 
 **Returns**
 | Type | Description |
@@ -99,7 +99,7 @@ Used for handling update logic on a custom coin pickup. Meant to run every MC_PO
 **Parameters**
 | Name | Type | Description | Is Required? |
 | --- | --- | --- | :---: |
-| pi | [EntityPickup](https://moddingofisaac.com/docs/rep/EntityPickup.html) | The pickup being updated | ✅ |
+| pickup | [EntityPickup](https://moddingofisaac.com/docs/rep/EntityPickup.html) | The pickup being updated | ✅ |
 | sfx | [SoundEffect](https://moddingofisaac.com/docs/rep/enums/SoundEffect.html) | The sound effect to play when the pickup hits the ground on spawn |
 
 **Returns**
@@ -144,7 +144,7 @@ Given a pickup, returns if it's a coin or not. Works on custom Loot Deck coins.
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
 | pickup | [EntityPickup](https://moddingofisaac.com/docs/rep/EntityPickup.html) | The pickup to check | ✅ |  |
-| customOnly | [Boolean](https://www.lua.org/pil/2.2.html) | If true, only check for custom Loot Deck coins and exclude base game coins |  | `false` |
+| onlyCustom | boolean | If true, only check for custom Loot Deck coins and exclude base game coins |  | `false` |
 
 **Returns**
 | Type | Description |
