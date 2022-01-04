@@ -74,8 +74,8 @@ local function MC_USE_CARD(_, c, p)
 	print("poggie woggie")
 end
 
--- Finally, create a table that stores all of your card's attributes and functions in this structure
-table = {
+-- Create a table that stores all of your card's attributes and functions in this structure
+local lootCard = {
     Name = Name,
     Names = Names,
     Tag = Tag,
@@ -92,6 +92,27 @@ table = {
     }
 }
 
-LootDeckAPI.RegisterLootCard(table)
+-- Finally, pass the table through this function, and it will be registered!
+LootDeckAPI.RegisterLootCard(lootCard)
 ```
-4. 
+Some extra notes:
+
+- The `callbacks` field in `lootCard` is another table, which stores all of your card's callbacks. To add a callback to this list, structure it like this:
+
+```lua
+callbacks = {
+    -- Every callback gets put into its own table
+    {
+        ModCallbacks.MC_USE_CARD, -- The enumeration for the callback to use
+        MC_USE_CARD, -- The function to run on the callback
+        Id, -- Any option arguments that the callback takes
+        true -- Boolean value, for Holographic card functionality. If true, the Holographic version of this card will automatically run its USE_CARD 
+                callback twice on use. See Making Holographic Effects for more information.
+     },
+     -- Additional callbacks get listed in no particular order
+     {
+        ModCallbacks.MC_POST_NEW_ROOM, -- The enumeration for the callback to use
+        MC_POST_NEW_ROOM, -- The function to run on the callback
+     },
+}
+```
