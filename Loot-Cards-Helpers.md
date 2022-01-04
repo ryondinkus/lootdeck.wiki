@@ -56,7 +56,7 @@ Given a Loot Card ID, returns whether or not the card is holographic.
 
 ```lua
 LootDeckAPI.IsHolographic(98) -- returns false
-LootDeckAPI.IsHolographic(173) -- returns false
+LootDeckAPI.IsHolographic(173) -- returns true
 ```
 
 ## UseItemEffect
