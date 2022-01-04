@@ -119,7 +119,7 @@ callbacks = {
 
 ## Part 4: Card Fronts
 
-Now that your card functionality is fully implemented, all it needs is a graphic! 
+Now that your card functionality is fully implemented, all it needs is a graphic!
 
 1. Create your card front in the same way you'd make any other card front. For Loot Card templates, see Additional Resources.
 
