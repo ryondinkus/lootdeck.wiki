@@ -28,7 +28,7 @@ Gets the correct card HUD position vector for the specified player, accounting f
 **Arguments**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| p | [EntityPlayer](https://wofsauge.github.io/IsaacDocs/rep/EntityPlayer.html) | The player holding the card | ✅ |
+| player | [EntityPlayer](https://wofsauge.github.io/IsaacDocs/rep/EntityPlayer.html) | The player holding the card | ✅ |
 | sprite | [Sprite](https://wofsauge.github.io/IsaacDocs/rep/Sprite.html) | The sprite to resize |  |
 
 **Returns**
