@@ -9,25 +9,42 @@
 | Id | integer | The id of the card, usually gotten using [GetCardIdByName](https://wofsauge.github.io/IsaacDocs/rep/Isaac.html#getcardidbyname) |
 | Weight | number | The weight of the card, which affects the natural spawning rates of the card compared to other cards |
 | Descriptions | [Translation]() | The descriptions of the card to be shown in [External Item Descriptions](https://github.com/wofsauge/External-Item-Descriptions) |
-| Callbacks | table<Callback>
-
-    callbacks = {
-        {
-            ModCallbacks.MC_USE_CARD,
-            MC_USE_CARD,
-            Id
-        },
-        {
-            ModCallbacks.MC_POST_NEW_ROOM,
-            MC_POST_NEW_ROOM
-        }
-    }
+| Callbacks | table\<[Callback](#Callback)\> | All of the callbacks related to the card |
 
 ## Callback
 **Properties**
-| Name | Type | Description |
-| --- | --- | --- |
-| 
+| Type | Description |
+| --- | --- |
+| [ModCallbacks](https://wofsauge.github.io/IsaacDocs/rep/enums/ModCallbacks.html) | The enum of the mod callback |
+| function(...[ModCallbacks](https://wofsauge.github.io/IsaacDocs/rep/enums/ModCallbacks.html) args) | The function to run for that mod callback |
+| ...[ModCallbacks](https://wofsauge.github.io/IsaacDocs/rep/enums/ModCallbacks.html) optional args | As many optional arguments as the mod callback will take |
+
+**Example**
+```lua
+
+local function MC_POST_NEW_ROOM()
+   print("Entered a new room")
+end
+
+-- This callback doesn't take any optional arguments and doesn't have any function arguments, so it just needs the enum and the callback function
+local normalCallback = {
+   ModCallbacks.MC_POST_NEW_ROOM,
+   MC_POST_NEW_ROOM
+}
+
+-- ==================================
+
+local function MC_POST_PLAYER_INIT(_, playerEntity)
+   print("Player "..playerEntity.InitSeed.." was initialized")
+end
+
+-- This callback has an optional argument (PlayerVariant) and has function arguments (playerEntity)
+local normalCallback = {
+   ModCallbacks.MC_POST_PLAYER_INIT,
+   MC_POST_PLAYER_INIT,
+   0
+}
+```
 
 ## LootCardAnimation
 
