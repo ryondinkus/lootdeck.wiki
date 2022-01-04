@@ -26,7 +26,6 @@ local Descriptions = {
     en_us = "Is cooler than Lost Soul.",
     spa = "Is cooler than Lost Soul."
 }
-local WikiDescription = LootDeckHelpers.GenerateEncyclopediaPage("You already knowwwwwwwwwwwwwwwwwwwwwwwww")
 
 local function MC_USE_CARD(_, c, p)
 	print("poggie woggie")
@@ -39,7 +38,6 @@ LootDeckAPI.RegisterLootCard({
 	Id = Id,
     Weight = Weight,
 	Descriptions = Descriptions,
-	WikiDescription = WikiDescription,
     callbacks = {
         {
             ModCallbacks.MC_USE_CARD,
