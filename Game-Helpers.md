@@ -74,8 +74,8 @@ end
 Gets if there are any trinkets currently on the ground.
 
 **Arguments**
-| Name | Type | Description | Is Required? | Default |
-| --- | --- | --- | :---: | --- |
+| Name | Type | Description | Is Required? |
+| --- | --- | --- | :---: |
 
 **Returns**
 | Type | Description |
@@ -113,8 +113,8 @@ LootDeckAPI.OpenAllDoors(Isaac.GetPlayer(0), true, false) -- Opens all doors, fo
 Gets if the final boss of the floor has been cleared.
 
 **Arguments**
-| Name | Type | Description | Is Required? | Default |
-| --- | --- | --- | :---: | --- |
+| Name | Type | Description | Is Required? |
+| --- | --- | --- | :---: |
 
 **Returns**
 | Type | Description |
@@ -133,9 +133,9 @@ Gets if the current run is a certain challenge.
 ℹ️ `challengeName` is case sensitive.
 
 **Arguments**
-| Name | Type | Description | Is Required? | Default |
-| --- | --- | --- | :---: | --- |
-| challengeName | string | The name of the challenge to check | ✅ |  |
+| Name | Type | Description | Is Required? |
+| --- | --- | --- | :---: |
+| challengeName | string | The name of the challenge to check | ✅ |
 
 **Returns**
 | Type | Description |
