@@ -191,15 +191,14 @@ Triggers a Holy Mantle effect, creating the mantle poof + sound effect and addin
 **Parameters**
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
-| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to trigger the Holy Mantle effect on | ✅ |
-| sound | [SoundEffect](https://moddingofisaac.com/docs/rep/enums/SoundEffect.html) | The SoundEffect to play |  | SoundEffect.SOUND_HOLY_MANTLE |
+| player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to trigger the Holy Mantle effect on | ✅ |
+| sfx | [SoundEffect](https://moddingofisaac.com/docs/rep/enums/SoundEffect.html) | The SoundEffect to play |  | SoundEffect.SOUND_HOLY_MANTLE |
 | effectVariant | [EffectVariant](https://moddingofisaac.com/docs/rep/enums/EffectVariant.html) | The EffectVariant to play on the player |  | EffectVariant.POOF02 |
-| effectSubtype | int | The subtype of the above EffectVariant |  | 11 |
+| effectSubType | int | The subtype of the above EffectVariant |  | 11 |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| nil |  |
 
 **Example**
 
@@ -216,14 +215,13 @@ This function is intended to be run every frame via MC_POST_PLAYER_UPDATE, and r
 **Parameters**
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
-| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to revive | ✅ |
+| player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to revive | ✅ |
 | tag | string | Name of a data tag to attach to the player, usually the tag of the item or card associated with the revive effect | ✅ |
 | callback | function | The function to be run on player revival, if any |  | nil |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| nil |  |
 
 **Example**
 
@@ -241,7 +239,7 @@ Checks all item slots of a given player to see if they have an active item. Incl
 **Parameters**
 | Name | Type | Description | Is Required? |
 | --- | --- | --- | :---: |
-| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to revive | ✅ |
+| player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |
 
 **Returns**
 | Type | Description |
@@ -264,7 +262,7 @@ This function is intended to be run every frame via MC_POST_PEFFECT_UPDATE. It a
 **Parameters**
 | Name | Type | Description | Is Required? |
 | --- | --- | --- | :---: |
-| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check for running the function | ✅ |
+| player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check for running the function | ✅ |
 | collectibleId | [CollectibleType](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) | The item that the player must have for the function to run | ✅ |
 | initialize | function | A function that runs when the effect is first triggered | ✅ |
 | callback | function | A function that runs every frame after being triggered | ✅ |
@@ -273,7 +271,6 @@ This function is intended to be run every frame via MC_POST_PEFFECT_UPDATE. It a
 **Returns**
 | Type | Description |
 | --- | --- |
-| nil |  |
 
 **Example**
 
