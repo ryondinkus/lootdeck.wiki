@@ -70,13 +70,13 @@ LootDeckAPI.CalculateRefund(-4) -- Returns {EntityType.ENTITY_PICKUP, PickupVari
 Used for handling collision logic with a custom coin pickup. Meant to run every MC_PRE_PICKUP_COLLISION callback.
 
 **Parameters**
-| Name | Type | Description | Is Required? | Default |
-| --- | --- | --- | :---: | --- |
-| pi | [EntityPickup](https://moddingofisaac.com/docs/rep/EntityPickup.html) | The pickup being collided with | ✅ |  |
-| e | [Entity](https://moddingofisaac.com/docs/rep/Entity.html) | The entity colliding with the pickup | ✅ |  |
-| amount | integer | The amount of coins to add on pickup | ✅ |  |
-| sfx | [SoundEffect](https://moddingofisaac.com/docs/rep/enums/SoundEffect.html) | The sound effect to play on pickup |  | nil |
-| isFinished | function | A custom function to run on pickup (when the collision is finished) |  | nil |
+| Name | Type | Description | Is Required? |
+| --- | --- | --- | :---: |
+| pi | [EntityPickup](https://moddingofisaac.com/docs/rep/EntityPickup.html) | The pickup being collided with | ✅ |
+| e | [Entity](https://moddingofisaac.com/docs/rep/Entity.html) | The entity colliding with the pickup | ✅ |
+| amount | integer | The amount of coins to add on pickup | ✅ |
+| sfx | [SoundEffect](https://moddingofisaac.com/docs/rep/enums/SoundEffect.html) | The sound effect to play on pickup |  |
+| isFinished | function | A custom function to run on pickup (when the collision is finished) |  |
 
 **Returns**
 | Type | Description |
