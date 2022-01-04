@@ -1,6 +1,6 @@
 The process for making a Loot Card is very similar to the process for making a normal card, but with a few extra steps to make sure our mod recognizes your custom card as a Loot Card.
 
-## Part 1: Mod Folder Setup
+## Part 1: Mod Folder Setu[p](https://mootball.ryanspenis.com/)
 
 Your mod folder should be set up mostly the same as usual, with a couple differences to ensure it works with our API.
 
