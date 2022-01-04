@@ -1,6 +1,6 @@
 The process for making a Loot Card is very similar to the process for making a normal card, but with a few extra steps to make sure our mod recognizes your custom card as a Loot Card.
 
-## Mod Folder Setup
+## Part 1: Mod Folder Setup
 
 Your mod folder should be set up mostly the same as usual, with a couple differences to ensure it works with our API.
 
@@ -8,7 +8,7 @@ Your mod folder should be set up mostly the same as usual, with a couple differe
 
 2. In `resources/gfx/ui/`, create a folder called `lootcard_fronts`. This is where you'll store the .PNGs for your Loot Card fronts.
 
-## pocketitems.xml
+## Part 2: pocketitems.xml
 
 Add two new cards to `content/pocketitems.xml`. One should be your regular loot card, and one should be the holographic version of it.
 
@@ -33,12 +33,12 @@ Add two new cards to `content/pocketitems.xml`. One should be your regular loot 
 </pocketitems>
 ```
 
-A few things to note:
+Some extra notes:
 - The `name` of each of your cards should be the same, but the `hud` attribute should be `Holographic {{normal_card_name}}`
 - The `type` attribute must always be `"special"`
 - Your normal card should have the attribute `pickup` set to `904` and your holographic card should be set to `905`
 
-## LUA
+## Part 3: LUA
 
 The Loot Deck API offers a single function to add a new loot card. The cool part is, adding one loot card through the API adds _two_ new loot cards: a regular loot card, __and__ a ✨holographic✨ loot card.
 
@@ -105,7 +105,7 @@ callbacks = {
     {
         ModCallbacks.MC_USE_CARD, -- The enumeration for the callback to use
         MC_USE_CARD, -- The function to run on the callback
-        Id, -- Any option arguments that the callback takes
+        Id, -- Any optional arguments that the callback takes
         true -- Boolean value, for Holographic card functionality. If true, the Holographic version of this card will automatically run its USE_CARD 
                 callback twice on use. See Making Holographic Effects for more information.
      },
@@ -116,3 +116,16 @@ callbacks = {
      },
 }
 ```
+
+## Part 4: Card Fronts
+
+Now that your card functionality is fully implemented, all it needs is a graphic! 
+
+1. Create your card front in the same way you'd make any other card front. For Loot Card templates, see Additional Resources.
+
+2. Save your card front as a PNG. You **MUST** make the filename the same as card's `Tag` (as seen in Part 3), otherwise LootDeckAPI won't be able to find your graphic!
+
+3. Put the card front into `resources/gfx/ui/lootcard_fronts`.
+
+Some extra notes:
+- If you're making multiple Loot Cards, all of their card fronts must be separate files.
