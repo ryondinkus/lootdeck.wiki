@@ -106,8 +106,8 @@ callbacks = {
         ModCallbacks.MC_USE_CARD, -- The enumeration for the callback to use
         MC_USE_CARD, -- The function to run on the callback
         Id, -- Any optional arguments that the callback takes
-        true -- Boolean value, for Holographic card functionality. If true, the Holographic version of this card will automatically run its USE_CARD 
-                callback twice on use. See Making Holographic Effects for more information.
+        true -- Boolean value, for Holographic card functionality. If true, the Holographic version of this card 
+             -- will automatically run its USE_CARD callback twice on use. See Making Holographic Effects for more information.
      },
      -- Additional callbacks get listed in no particular order
      {
