@@ -342,7 +342,7 @@ Gets a list all of the item IDs in a given player's inventory, in order of ID.
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
 | player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |  |
-| blacklist | Table | A list of [CollectibleTypes](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) to not include in the inventory table |  |  |
+| blacklist | table | A list of [CollectibleTypes](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) to not include in the inventory table |  |  |
 | ignoreId | integer | An Id of a single [CollectibleType](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html) to not include in the inventory table |  |  |
 | ignoreActives | boolean | Active items will not be included in the inventory table |  | `false` |
 | ignoreStartingItems | boolean | Character starting items will not be included in the inventory table. Doesn't work with Eden, Tainted Eden, or modded characters |  | `false` |
