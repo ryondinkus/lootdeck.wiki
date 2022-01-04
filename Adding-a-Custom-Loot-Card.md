@@ -40,7 +40,7 @@ Some extra notes:
 
 ## Part 3: LUA
 
-The Loot Deck API offers a single function to add a new loot card. The cool part is, adding one loot card through the API adds _two_ new loot cards: a regular loot card, __and__ a ✨holographic✨ loot card.
+The Loot Deck API offers a single function to add a new loot card. The【﻿ｃｏｏｌ】part is, adding one loot card through the API adds _two_ new loot cards: a regular loot card, __and__ a ✨holographic✨ loot card.
 
 To register a card with Loot Deck, see the example code below.
 
