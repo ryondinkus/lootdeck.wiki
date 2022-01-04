@@ -11,7 +11,7 @@ Checks if a given pickup can be picked up by a player, namely hearts and batteri
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Boolean](https://www.lua.org/pil/2.2.html) | True if the player can take the pickup, false otherwise |
+| boolean | True if the player can take the pickup, false otherwise |
 
 **Example**
 
@@ -34,7 +34,7 @@ Checks if a given pickup can be bought by a player. Includes Devil Deals.
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Boolean](https://www.lua.org/pil/2.2.html) | True if the player can buy the pickup, false otherwise |
+| boolean | True if the player can buy the pickup, false otherwise |
 
 **Example**
 
@@ -56,7 +56,7 @@ Given a price, returns a list of pickups that could be used to "buy" the item. I
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Table](https://www.lua.org/pil/2.5.html) | Returns a table with Type, Variant, SubType, and amount for each unique pickup in the price |
+| table | Returns a table with Type, Variant, SubType, and amount for each unique pickup in the price |
 
 **Example**
 
@@ -81,7 +81,6 @@ Used for handling collision logic with a custom coin pickup. Meant to run every 
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Nil](https://www.lua.org/pil/2.1.html) |  |
 
 **Example**
 
@@ -98,15 +97,14 @@ end)
 Used for handling update logic on a custom coin pickup. Meant to run every MC_POST_PICKUP_UPDATE callback.
 
 **Parameters**
-| Name | Type | Description | Is Required? | Default |
-| --- | --- | --- | :---: | --- |
-| pi | [EntityPickup](https://moddingofisaac.com/docs/rep/EntityPickup.html) | The pickup being updated | ✅ |  |
-| sfx | [SoundEffect](https://moddingofisaac.com/docs/rep/enums/SoundEffect.html) | The sound effect to play when the pickup hits the ground on spawn |  | nil |
+| Name | Type | Description | Is Required? |
+| --- | --- | --- | :---: |
+| pi | [EntityPickup](https://moddingofisaac.com/docs/rep/EntityPickup.html) | The pickup being updated | ✅ |
+| sfx | [SoundEffect](https://moddingofisaac.com/docs/rep/enums/SoundEffect.html) | The sound effect to play when the pickup hits the ground on spawn |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Nil](https://www.lua.org/pil/2.1.html) |  |
 
 **Example**
 
@@ -129,7 +127,7 @@ Given a player, returns a pickup variant and subtype based on what Glyph of Bala
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Table](https://www.lua.org/pil/2.5.html) | Returns a table with a pickup Variant and SubType |
+| table | Returns a table with a pickup Variant and SubType |
 
 **Example**
 
@@ -146,12 +144,12 @@ Given a pickup, returns if it's a coin or not. Works on custom Loot Deck coins.
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
 | pickup | [EntityPickup](https://moddingofisaac.com/docs/rep/EntityPickup.html) | The pickup to check | ✅ |  |
-| customOnly | [Boolean](https://www.lua.org/pil/2.2.html) | If true, only check for custom Loot Deck coins and exclude base game coins |  | false |
+| customOnly | [Boolean](https://www.lua.org/pil/2.2.html) | If true, only check for custom Loot Deck coins and exclude base game coins |  | `false` |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Boolean](https://www.lua.org/pil/2.2.html) | Returns true if pickup is a coin, false otherwise |
+| boolean | Returns true if pickup is a coin, false otherwise |
 
 **Example**
 
