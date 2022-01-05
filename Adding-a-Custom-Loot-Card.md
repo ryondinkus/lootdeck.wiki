@@ -121,7 +121,7 @@ callbacks = {
 
 Now that your card functionality is fully implemented, all it needs is a graphic!
 
-1. Create your card front in the same way you'd make any other card front. For Loot Card templates, see Additional Resources.
+1. Create your card front in the same way you'd make any other card front. For Loot Card templates, see [Additional Resources](Additional-Resources).
 
 2. Save your card front as a PNG. You **MUST** make the filename the same as card's `Tag` (as seen in Part 3), otherwise LootDeckAPI won't be able to find your graphic!
 
