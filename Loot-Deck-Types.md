@@ -61,3 +61,11 @@ local normalCallback = {
 | --- | --- |
 | initSeed | integer |
 | _type | string |
+
+## SpawnedEntity
+
+**Properties**
+| Name | Type | Description |
+| --- | --- | --- |
+| effects | table\<[Entities](https://moddingofisaac.com/docs/rep/Entity.html)\> | A table of all of the effects spawned by the [SpawnEntity](Entities-Helpers#SpawnEntity) function |
+| entities | table\<[Entities](https://moddingofisaac.com/docs/rep/Entity.html)\> | A table of all of the entities spawned by the [SpawnEntity](Entities-Helpers#SpawnEntity) function |
