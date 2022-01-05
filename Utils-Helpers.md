@@ -2,7 +2,7 @@ These are general, not Binding of Isaac specific helper functions.
 
 ## ConvertBitSet64ToBitSet128
 
-Converts a BitSet64 to a BitSet128. Used for converting a [Tear Flag](https://wofsauge.github.io/IsaacDocs/rep/enums/TearFlags.html).
+Converts a BitSet64 to a BitSet128. Used for converting [TearFlags](https://wofsauge.github.io/IsaacDocs/rep/enums/TearFlags.html).
 
 **Arguments**
 | Name | Type | Description | Is Required? | 
@@ -170,7 +170,7 @@ Has an equally random chance of running any of the functions that are passed int
 | --- | --- | --- | :---: | --- |
 | rng | [RNG](https://wofsauge.github.io/IsaacDocs/rep/RNG.html) | An RNG object to choose the function |  | Loot Deck's RNG |
 | shouldDouble | boolean | Whether or not to run the selected function twice |  | `false` |
-| ...functions | function(): `nil` | Any number of functions to randomly choose from | ✅ |
+| ...functions | function | Any number of functions to randomly choose from | ✅ |
 
 **Returns**
 | Type | Description |
@@ -208,7 +208,7 @@ Calculates a percentage chance and returns `true` or `false` whether or not a ra
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
 | percent | number | A percent chance, normally 0 through 100 | ✅ |
-| max | number | The maximum percentage the `percent` argument |  | 100 |
+| max | number | The maximum percentage the `percent` argument |  | `100` |
 | rng | [RNG](https://wofsauge.github.io/IsaacDocs/rep/RNG.html) | An RNG object |  | Loot Deck's RNG |
 
 **Returns**
