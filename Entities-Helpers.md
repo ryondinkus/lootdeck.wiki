@@ -1,21 +1,21 @@
 These are helper functions that relate to entities other than pickups and players.
-## ClearChosens
-Helper function for using [FindRandomEnemy](#FindRandomEnemy) with noDupes. Resets chosen enemy counter in case of multiple FindRandomEnemy calls, for example with The Tower card.
+## ClearChosenEnemies
+Helper function for using [FindRandomEnemy](#FindRandomEnemy) with noDupes. Resets chosen enemy counter in case of multiple [FindRandomEnemy](#FindRandomEnemy) calls, for example with The Tower card.
 
 **Parameters**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| pos | [Vector](https://moddingofisaac.com/docs/rep/Vector.html) | The center of the radius to check for enemies, usually the player position | ✅ |
+| tag | string | The tag used in [FindRandomEnemy](#FindRandomEnemy) to mark the enemies as "chosen" | ✅ |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Nil](https://www.lua.org/pil/2.1.html) |  |
+| integer | The number of enemies the tag was found and removed from |
 
 **Example**
 
 ```lua
-LootDeckAPI.ClearChosens(Isaac.GetPlayer(0).Position) -- Clears the chosen tag from all room enemies
+LootDeckAPI.ClearChosenEnemies() -- Clears the chosen tag from all room enemies
 ```
 
 ## ListEnemiesInRoom
@@ -24,19 +24,18 @@ Gets a table with every enemy in the room, including bosses.
 **Parameters**
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
-| pos | [Vector](https://moddingofisaac.com/docs/rep/Vector.html) | The center of the radius to check for enemies, usually the player position | ✅ |
-| ignoreVulnerability | [Boolean](https://www.lua.org/pil/2.2.html)| If true, selects vulnerable and invulnerable enemies (such as Grimaces). Otherwise, only selects vulnerable enemies. |  | false |
-| filter | [Function](https://www.lua.org/pil/5.html)| A function to filter out enemies that meet a certain condition. Takes the entity and the entity's data as parameters. Return true for the enemy to be included, false if not. |  | nil |
+| ignoreVulnerability | boolean | If `true`, selects vulnerable and invulnerable enemies (such as Grimaces). Otherwise, only selects vulnerable enemies. |  | `false` |
+| filter | function(enemy: [Entity](https://moddingofisaac.com/docs/rep/Entity.html), entityData: table): boolean | A function to filter out enemies that meet a certain condition. Takes the entity and the entity's data as parameters. Return true for the enemy to be included, false if not. |  |  |
 
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Table](https://www.lua.org/pil/2.5.html) | A table of enemies in the room as [Entities](https://moddingofisaac.com/docs/rep/Entity.html) |
+| table | A table of enemies in the room as [Entities](https://moddingofisaac.com/docs/rep/Entity.html) |
 
 **Example**
 ```lua
-LootDeckAPI.ListEnemiesInRoom(Isaac.GetPlayer(0).Position, false, function(entity, data) 
+LootDeckAPI.ListEnemiesInRoom(false, function(entity, data) 
     return entity.HasFullHealth()
 end) -- this function returns all enemies in the room that have full health
 ```
@@ -47,33 +46,31 @@ Gets a table with every boss in the room.
 **Parameters**
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
-| pos | [Vector](https://moddingofisaac.com/docs/rep/Vector.html) | The center of the radius to check for bosses, usually the player position | ✅ |
-| ignoreMiniBosses | [Boolean](https://www.lua.org/pil/2.2.html)| If true, selects bosses and mini-bosses enemies (such as the Seven Deadly Sins). Otherwise, only selects bosses. |  | false |
-| filter | [Function](https://www.lua.org/pil/5.html)| A function to filter out bosses that meet a certain condition. Takes the entity and the entity's data as parameters. Return true for the boss to be included, false if not. |  | nil |
+| ignoreMiniBosses | boolean | If true, selects bosses and mini-bosses enemies (such as the Seven Deadly Sins). Otherwise, only selects bosses. |  | `false` |
+| filter | function(enemy: [Entity](https://moddingofisaac.com/docs/rep/Entity.html), entityData: table): boolean | A function to filter out bosses that meet a certain condition. Takes the entity and the entity's data as parameters. Return true for the boss to be included, false if not. |  |  |
 
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Table](https://www.lua.org/pil/2.5.html) | A table of bosses in the room as [Entities](https://moddingofisaac.com/docs/rep/Entity.html) |
+| table | A table of bosses in the room as [Entities](https://moddingofisaac.com/docs/rep/Entity.html) |
 
 **Example**
 ```lua
-LootDeckAPI.ListBossesInRoom(Isaac.GetPlayer(0).Position, false, function(entity, data) 
+LootDeckAPI.ListBossesInRoom(false, function(entity, data) 
     return entity.HasFullHealth()
 end) -- this function returns all bosses in the room that have full health
 ```
 
-## FindRandomEnemy
-Gets a table with every enemy in the room, including bosses.
+## GetRandomEnemy
+Gets a random enemy in the room, optionally tagging the enemy to force different enemy selections with multiple calls.
 
 **Parameters**
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
-| pos | [Vector](https://moddingofisaac.com/docs/rep/Vector.html) | The center of the radius to check for enemies, usually the player position | ✅ |
-| rng| [RNG](https://moddingofisaac.com/docs/rep/RNG.html) | The RNG object for enemy selection | ✅ |
-| tag | [String](https://www.lua.org/pil/2.4.html) | The selected enemy will be marked with a GetData() tag of the passed string |  | nil |
-| filter | [Function](https://www.lua.org/pil/5.html) | A function to filter out enemies that meet a certain condition. Takes the entity and the entity's data as parameters. Return true for the enemy to be included, false if not. |  | nil |
+| rng | [RNG](https://moddingofisaac.com/docs/rep/RNG.html) | A custom RNG object for enemy selection |  | Loot Deck's RNG |
+| tag | string | The selected enemy will not already have this `enemy:GetData()` tag and the tag will be set on the enemy if the enemy is chosen. |  |  |
+| filter | function(enemy: [Entity](https://moddingofisaac.com/docs/rep/Entity.html), entityData: table): boolean | A function to filter out enemies that meet a certain condition. Takes the entity and the entity's data as parameters. Return true for the enemy to be included, false if not. |  |  |
 
 
 **Returns**
@@ -83,9 +80,9 @@ Gets a table with every enemy in the room, including bosses.
 
 **Example**
 ```lua
-LootDeckAPI.FindRandomEnemy(Isaac.GetPlayer(0).Position, RNG(), "eggs", function(entity, data) 
+LootDeckAPI.GetRandomEnemy(RNG(), "eggs", function(entity, data) 
     return entity.HasFullHealth()
-end) -- this function returns a random enemy in the room with full health, and marks it with GetData()[eggs] = true
+end) -- this function returns a random enemy in the room with full health, and marks it with GetData()["eggs"] = true
 ```
 
 ## StaggerSpawn
@@ -94,46 +91,46 @@ Runs a given function multiple times over the course of a given time interval. U
 **Parameters**
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
-| key | [String](https://www.lua.org/pil/2.4.html) | A string tag to distinguish the stagger effect from any others | ✅ |
-| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to run the function on | ✅ |
+| tag | string | A string tag to distinguish the stagger effect from any others. If this the data tag for `tag` is set to a number, the `callback` will be called `player:GetData()[tag]` times each occurrence | ✅ |
+| player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to run the function on | ✅ |
 | interval | integer | The amount of time between function calls, in frames. (30 frames = 1 second) | ✅ |
-| occurences[sic | integer | The total amount of times the function is called | ✅ |
-| callback | [Function](https://www.lua.org/pil/5.html) | The function to run every occurrence. Noah is gonna tell me what the parameters for this function are later | ✅ |
-| onEnd | [Function](https://www.lua.org/pil/5.html) | An optional function to run after StaggerSpawn is completed. Takes the player as a parameter. |  | nil |
-| noAutoDecrement | integer | If `1` is passed, the spawn counter won't decrement automatically, and will have to be decremented manually if you want it to end. |  | nil |
+| occurences | integer | The total amount of times the function will be called | ✅ |
+| callback | function(counterTag: string, previousResult: any): any | The function to run every occurrence. `counterTag` is the data tag on the `player` that counts how many occurrences remain, and `previousResult` is the result of the previous call of callback (if the data tag for `tag` is greater than 1) | ✅ |
+| onEnd | function | An optional function to run after StaggerSpawn is completed |  |  |
+| noAutoDecrement | boolean | If `true` is passed, the spawn counter won't decrement automatically and will have to be decremented manually if you want it to end |  | `false` |
 
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Nil](https://www.lua.org/pil/2.1.html) |  |
 
 **Example**
 ```lua
-LootDeckAPI.StaggerSpawn("eggs", Isaac.GetPlayer(0), 30, 5, function(player) 
+local player = Isaac.GetPlayer(0)
+LootDeckAPI.StaggerSpawn("eggs", player , 30, 5, function() 
     Isaac.Spawn(EntityType.ENTITY_EFFECT, EffectVariant.POOF01, 0, player.Position, Vector.Zero, nil)
-end, function(player)
+end, function()
     Isaac.Spawn(EntityType.ENTITY_EFFECT, EffectVariant.PLAYER_CREEP_LEMON_MISHAP, 0, player.Position, Vector.Zero, nil)
 end)
 -- this function spawns a poof on the player 5 times every second, then makes a Lemon Mishap piss puddle on the ground
 ```
 
-## ClearStaggerSpawn
+## StopStaggerSpawn
 Helper for [StaggerSpawn](#StaggerSpawn). Call it manually after StaggerSpawn is complete to clear the relevant data tags off the player.
 
 **Parameters**
 | Name | Type | Description | Is Required? |
 | --- | --- | --- | :---: |
-| tag | [String](https://www.lua.org/pil/2.4.html) | The string name for the data tags to remove. This will be the same as `key` in `StaggerSpawn` | ✅ |
+| player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to clear the tag from | ✅ |
+| tag | string | The data tag to remove. This will be the same as `tag` in `StaggerSpawn` | ✅ |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Nil](https://www.lua.org/pil/2.1.html) |  |
 
 **Example**
 ```lua
-LootDeckAPI.StaggerSpawn("eggs")
+LootDeckAPI.StopStaggerSpawn(Isaac.GetPlayer(0), "eggs")
 -- this function clears out the StaggerSpawn data tags from the previous example
 ```
 
