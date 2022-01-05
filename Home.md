@@ -5,7 +5,7 @@
    - [Making Holographic Effects](Making-Holographic-Effects)
 - API Reference
    - [Data Helpers](Data-Helpers)
-   - [Entities Helpers](Entity-Helpers)
+   - [Entity Helpers](Entity-Helpers)
    - [Game Helpers](Game-Helpers)
    - [HUD Helpers](HUD-Helpers)
    - [Loot Card Helpers](Loot-Card-Helpers)
