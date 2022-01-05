@@ -1,4 +1,4 @@
-So you've added your own Loot Card, and now you want to give it a ✨Holographic✨ effect. Maybe you want it to something super unique and crazy! Or maybe you just want USE_CARD to run twice. Either way, LootDeckAPI has you covered!
+So you've added your own Loot Card, and now you want to give it a ✨Holographic✨ effect. Maybe you want it to something super unique and crazy! Or maybe you just want MC_USE_CARD to run twice. Either way, LootDeckAPI has you covered!
 
 (You should probably check out [Adding a Custom Loot Card](https://github.com/basketini-jones/lootdeck/wiki/Adding-a-Custom-Loot-Card) before reading this)
 
