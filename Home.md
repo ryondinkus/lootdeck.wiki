@@ -11,4 +11,4 @@
    - [Loot Card Helpers](Loot-Card-Helpers)
    - [Pickup Helpers](Pickup-Helpers)
    - [Player Helpers](Player-Helpers)
-   - [Utils Helpers](Utils-Helpers)
+   - [Utility Helpers](Utility-Helpers)
