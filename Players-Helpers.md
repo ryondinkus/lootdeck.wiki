@@ -21,7 +21,7 @@ LootDeckAPI.IsSoulHeartBart(player) -- Returns true
 ```
 
 ## RemoveMaxHearts
-Removes a given number of heart containers from a given player. Removes Soul Hearts from characters that only gain Soul/Black Hearts, like ???, and removes Bone Hearts from The Forgotten. Used primarily to remove heart containers given by [AddTemporaryHealth()](#AddTemporaryHealth).
+Removes a given number of heart containers from a given player. Removes Soul Hearts from characters that only gain Soul/Black Hearts, like ???, and removes Bone Hearts from The Forgotten. Used primarily to remove heart containers given by [AddTemporaryHealth](#AddTemporaryHealth).
 
 **Parameters**
 | Name | Type | Description | Is Required? | 
@@ -41,7 +41,7 @@ LootDeckAPI.RemoveMaxHearts(player, 2) -- player:GetMaxHearts() == 2
 ```
 
 ## GetPlayerMaxHeartTotal
-Returns the amount of Heart Containers a player has. If the player can only get Soul/Black Hearts, like ???, it returns the amount of Soul/Black Hearts. If the player is The Forgotten, it returns the amount of Bone Hearts. Primarily used to get player's current max health when adding heart containers with [AddTemporaryHealth()](#AddTemporaryHealth).
+Returns the amount of Heart Containers a player has. If the player can only get Soul/Black Hearts, like ???, it returns the amount of Soul/Black Hearts. If the player is The Forgotten, it returns the amount of Bone Hearts. Primarily used to get player's current max health when adding heart containers with [AddTemporaryHealth](#AddTemporaryHealth).
 
 **Parameters**
 | Name | Type | Description | Is Required? | 
@@ -64,7 +64,7 @@ LootDeckAPI.GetPlayerMaxHeartTotal(player2) -- returns 6
 ```
 
 ## FindHealthToAdd
-Given a player and an amount of Heart Containers to add, determines how many containers will actually be added without going over the player's health cap. This is really only used when adding Heart Containers via [AddTemporaryHealth()](#AddTemporaryHealth), and likely won't have much use outside of that.
+Given a player and an amount of Heart Containers to add, determines how many containers will actually be added without going over the player's health cap. This is really only used when adding Heart Containers via [AddTemporaryHealth](#AddTemporaryHealth), and likely won't have much use outside of that.
 
 **Parameters**
 | Name | Type | Description | Is Required? | 
