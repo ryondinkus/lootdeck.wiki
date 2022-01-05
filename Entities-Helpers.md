@@ -83,7 +83,7 @@ Helper function for using [GetRandomEnemy](#GetRandomEnemy). Resets chosen enemy
 **Example**
 
 ```lua
-LootDeckAPI.ClearChosenEnemies("egg") -- Clears the "egg" tag from all room enemies
+LootDeckAPI.ClearChosenEnemies("eggs") -- Clears the "eggs" tag from all room enemies
 ```
 
 ## StaggerSpawn
