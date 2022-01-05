@@ -141,23 +141,22 @@ Runs a given function on each entity in the room.
 **Parameters**
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
-| callback( [Entity](https://moddingofisaac.com/docs/rep/Entity.html) entity ) | [Function](https://www.lua.org/pil/5.html) | The function to run on each entity. Takes the currently selected entity as a parameter | ✅ |
-| entityType | [EntityType](https://moddingofisaac.com/docs/rep/enums/EntityType.html) | Only runs the function on entities of this Type |  | nil |
-| entityVariant | integer | Only runs the function on entities of this Variant |  | nil |
-| entitySubType | integer | Only runs the function on entities of this SubType |  | nil |
-| extraFilters( [Entity](https://moddingofisaac.com/docs/rep/Entity.html) entity ) | [Function](https://www.lua.org/pil/5.html) | A function to filter out enemies that meet a certain condition. Return true for the enemy to be included, false if not. |  | nil |
+| callback | function(entity: [Entity](https://moddingofisaac.com/docs/rep/Entity.html), entityData: table) | The function to run on each entity. Takes the currently selected entity and its data as parameters | ✅ |
+| entityType | [EntityType](https://moddingofisaac.com/docs/rep/enums/EntityType.html) | Only runs the function on entities of this Type |  |  |
+| entityVariant | integer | Only runs the function on entities of this Variant |  |  |
+| entitySubType | integer | Only runs the function on entities of this SubType |  |  |
+| extraFilters | function(entity: [Entity](https://moddingofisaac.com/docs/rep/Entity.html), entityData: table) | A function to filter out enemies that meet a certain condition. Return true for the enemy to be included, false if not. |  |  |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Nil](https://www.lua.org/pil/2.1.html) |  |
 
 **Example**
 ```lua
 LootDeckAPI.ForEachEntityInRoom(function(entity) 
     entity:Kill()
 end, nil, nil, nil, function(entity)
-    entity:HasFullHealth
+    return entity:HasFullHealth()
 end)
 -- this function kills all entities in the room that are at full health.
 ```
@@ -166,35 +165,34 @@ end)
 Removes all familiars of a given Variant with a given tag. Used for removing Holy Shield familiars granted by Holy Card after taking 1 hit.
 
 **Parameters**
-| Name | Type | Description | Is Required? | Default |
-| --- | --- | --- | :---: | --- |
-| id | [FamiliarVariant](https://moddingofisaac.com/docs/rep/enums/FamiliarVariant.html) | The familiar variant to remove |  | nil |
-| hitTag | [String](https://www.lua.org/pil/2.4.html) | Familiars with this data tag will be removed | ✅ |
+| Name | Type | Description | Is Required? |
+| --- | --- | --- | :---: |
+| hitTag | string | Familiars with this data tag will be removed | ✅ |
+| variant | [FamiliarVariant](https://moddingofisaac.com/docs/rep/enums/FamiliarVariant.html) | The familiar variant to remove |  |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Nil](https://www.lua.org/pil/2.1.html) |  |
 
 **Example**
 ```lua
-LootDeckAPI.RemoveHitFamiliars(FamiliarVariant.BROTHER_BOBBY, "eggs")
+LootDeckAPI.RemoveHitFamiliars("eggs", FamiliarVariant.BROTHER_BOBBY)
 -- this function removes all Brother Bobby familiars who have been tagged with "eggs"
 ```
 
 ## Spawn
-A custom Spawn() function we use for pickups spawned by Loot Cards. Pickups spawned with this function won't be rerolled into Loot Cards when playing the "Gimme The Loot" challenge.
+A custom [Spawn](https://wofsauge.github.io/IsaacDocs/rep/Isaac.html#spawn) function we use for pickups spawned by Loot Cards. Pickups spawned with this function won't be rerolled into Loot Cards when playing the "Gimme The Loot" challenge.
 
 **Parameters**
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
 | type | [EntityType](https://moddingofisaac.com/docs/rep/enums/EntityType.html) | The type of entity to spawn | ✅ |
-| variant | integer | The variant of entity to spawn |  | nil |
-| subType | integer | The subtype of entity to spawn |  | nil |
+| variant | integer | The variant of entity to spawn |  | `0` |
+| subType | integer | The subtype of entity to spawn |  | `0` |
 | position | [Vector](https://moddingofisaac.com/docs/rep/Vector.html) | The position for the entity to spawn at | ✅ |
 | velocity | [Vector](https://moddingofisaac.com/docs/rep/Vector.html) | The velocity for the entity to spawn at | ✅ |
-| spawner | [Entity](https://moddingofisaac.com/docs/rep/Entity.html) | The spawner of the entity, if any |  | nil |
-| seed | int | The seed for spawning the entity |  | nil |
+| spawner | [Entity](https://moddingofisaac.com/docs/rep/Entity.html) | The spawner of the entity, if any |  |  |
+| seed | integer | The seed for spawning the entity |  |  |
 
 
 **Returns**
@@ -214,20 +212,20 @@ Used for basic loot cards that spawn entities. Can specify the amount and any sp
 **Parameters**
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
-| p | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player spawning the entity | ✅ |
-| spawnType | [EntityType](https://moddingofisaac.com/docs/rep/enums/EntityType.html) | The type of entity to spawn | ✅ |
-| spawnVariant | integer | The variant of entity to spawn |  | nil |
-| spawnSubtype | integer | The subtype of entity to spawn |  | nil |
-| uses | integer | The amount of entities to spawn |  | 1 |
-| position | [Vector](https://moddingofisaac.com/docs/rep/Vector.html) | The position for the entity to spawn at |  | p.Position |
-| sound | [SoundEffect](https://moddingofisaac.com/docs/rep/enums/SoundEffect.html) | The SFX to play on spawn |  | nil |
-| effect | [EffectVariant](https://moddingofisaac.com/docs/rep/enums/EffectVariant.html) | The effect to create on spawn |  | nil |
-| effectAmount | integer | The amount of effects to create |  | 1 |
+| player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player spawning the entity | ✅ |
+| type | [EntityType](https://moddingofisaac.com/docs/rep/enums/EntityType.html) | The type of entity to spawn | ✅ |
+| variant | integer | The variant of entity to spawn |  | `0` |
+| subType | integer | The subtype of entity to spawn |  | `0` |
+| count | integer | The amount of entities to spawn |  | `1` |
+| position | [Vector](https://moddingofisaac.com/docs/rep/Vector.html) | The position for the entity to spawn at |  | `player.Position` |
+| sfx | [SoundEffect](https://moddingofisaac.com/docs/rep/enums/SoundEffect.html) | The SFX to play on spawn |  |  |
+| effect | [EffectVariant](https://moddingofisaac.com/docs/rep/enums/EffectVariant.html) | The effect to create on spawn |  |  |
+| effectCount | integer | The amount of effects to create |  | `1` |
 
 **Returns**
 | Type | Description |
 | --- | --- |
-| [Table](https://www.lua.org/pil/2.5.html) | A table with two sub-tables. Table 1 has a list of spawned [EffectVariants](https://moddingofisaac.com/docs/rep/enums/EffectVariant.html), and Table 2 has a list of spawned [Entities](https://moddingofisaac.com/docs/rep/Entity.html). |
+| [SpawnedEntity](Loot-Deck-Types#SpawnedEntity) | A table with a list of the spawned effects and one with a list of spawned entities |
 
 **Example**
 ```lua
@@ -247,7 +245,7 @@ Given an InitSeed, finds an entity in the room with a matching InitSeed.
 | Type | Description |
 | --- | --- |
 | [Entity](https://moddingofisaac.com/docs/rep/Entity.html) | The entity with the matching InitSeed |
-| [Nil](https://www.lua.org/pil/2.1.html) | If no entities with the desired InitSeed are found |
+| `nil` | If no entities with the desired InitSeed are found |
 
 **Example**
 ```lua
