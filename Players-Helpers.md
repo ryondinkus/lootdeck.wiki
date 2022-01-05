@@ -194,7 +194,7 @@ Triggers a Holy Mantle effect, creating the mantle poof + sound effect and addin
 | player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to trigger the Holy Mantle effect on | ✅ |
 | sfx | [SoundEffect](https://moddingofisaac.com/docs/rep/enums/SoundEffect.html) | The SoundEffect to play |  | [`SoundEffect.SOUND_HOLY_MANTLE`](https://wofsauge.github.io/IsaacDocs/rep/enums/SoundEffect.html#SOUND_HOLY_MANTLE) |
 | effectVariant | [EffectVariant](https://moddingofisaac.com/docs/rep/enums/EffectVariant.html) | The EffectVariant to play on the player |  | [`EffectVariant.POOF02`](https://wofsauge.github.io/IsaacDocs/rep/enums/EffectVariant.html#POOF02) |
-| effectSubType | int | The subtype of the above EffectVariant |  | `11` |
+| effectSubType | integer | The subtype of the above EffectVariant |  | `11` |
 
 **Returns**
 | Type | Description |
