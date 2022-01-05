@@ -168,7 +168,7 @@ Checks if damage being dealt would be blocked by Holy Mantle. Holy Mantle does n
 **Parameters**
 | Name | Type | Description | Is Required? |
 | --- | --- | --- | :---: |
-| damageAmount | float | The amount of damage being dealt | ✅ |
+| damageAmount | number | The amount of damage being dealt | ✅ |
 | damageFlags | [DamageFlag](https://moddingofisaac.com/docs/rep/enums/DamageFlag.html) | The DamageFlags associated with the damage | ✅ |
 | damageSource | [EntityRef](https://moddingofisaac.com/docs/rep/EntityRef.html) | The source of the damage | ✅ |
 
