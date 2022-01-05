@@ -1,22 +1,4 @@
 These are helper functions that relate to entities other than pickups and players.
-## ClearChosenEnemies
-Helper function for using [GetRandomEnemy](#GetRandomEnemy). Resets chosen enemy counter in case of multiple [GetRandomEnemy](#GetRandomEnemy) calls, for example with The Tower card.
-
-**Parameters**
-| Name | Type | Description | Is Required? | 
-| --- | --- | --- | :---: |
-| tag | string | The tag used in [GetRandomEnemy](#GetRandomEnemy) to mark the enemies as "chosen" | ✅ |
-
-**Returns**
-| Type | Description |
-| --- | --- |
-| integer | The number of enemies the tag was found and removed from |
-
-**Example**
-
-```lua
-LootDeckAPI.ClearChosenEnemies() -- Clears the chosen tag from all room enemies
-```
 
 ## ListEnemiesInRoom
 Gets a table with every enemy in the room, including bosses.
@@ -85,6 +67,25 @@ LootDeckAPI.GetRandomEnemy(RNG(), "eggs", function(entity, data)
 end) -- this function returns a random enemy in the room with full health, and marks it with GetData()["eggs"] = true
 ```
 
+## ClearChosenEnemies
+Helper function for using [GetRandomEnemy](#GetRandomEnemy). Resets chosen enemy counter in case of multiple [GetRandomEnemy](#GetRandomEnemy) calls, for example with The Tower card.
+
+**Parameters**
+| Name | Type | Description | Is Required? | 
+| --- | --- | --- | :---: |
+| tag | string | The tag used in [GetRandomEnemy](#GetRandomEnemy) to mark the enemies as "chosen" | ✅ |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| integer | The number of enemies the tag was found and removed from |
+
+**Example**
+
+```lua
+LootDeckAPI.ClearChosenEnemies("egg") -- Clears the "egg" tag from all room enemies
+```
+
 ## StaggerSpawn
 Runs a given function multiple times over the course of a given time interval. Usually used for spawning multiple entities over time.
 
@@ -116,13 +117,13 @@ end)
 ```
 
 ## StopStaggerSpawn
-Helper for [StaggerSpawn](#StaggerSpawn). Call it manually after StaggerSpawn is complete to clear the relevant data tags off the player.
+Helper for [StaggerSpawn](#StaggerSpawn). Call it manually after [StaggerSpawn](#StaggerSpawn) is complete to clear the relevant data tags off the player.
 
 **Parameters**
 | Name | Type | Description | Is Required? |
 | --- | --- | --- | :---: |
 | player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to clear the tag from | ✅ |
-| tag | string | The data tag to remove. This will be the same as `tag` in `StaggerSpawn` | ✅ |
+| tag | string | The data tag to remove. This will be the same as `tag` in [StaggerSpawn](#StaggerSpawn) | ✅ |
 
 **Returns**
 | Type | Description |
