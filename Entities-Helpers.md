@@ -237,8 +237,8 @@ LootDeckAPI.SpawnEntity(Isaac.GetPlayer(0), EntityType.ENTITY_PICKUP, PickupVari
 Given an InitSeed, finds an entity in the room with a matching InitSeed.
 
 **Parameters**
-| Name | Type | Description | Is Required? | Default |
-| --- | --- | --- | :---: | --- |
+| Name | Type | Description | Is Required? |
+| --- | --- | --- | :---: |
 | initSeed | integer | The InitSeed of the desired entity | ✅ |
 
 **Returns**
