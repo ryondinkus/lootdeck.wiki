@@ -1,11 +1,11 @@
 These are helper functions that relate to entities other than pickups and players.
 ## ClearChosenEnemies
-Helper function for using [FindRandomEnemy](#FindRandomEnemy) with noDupes. Resets chosen enemy counter in case of multiple [FindRandomEnemy](#FindRandomEnemy) calls, for example with The Tower card.
+Helper function for using [GetRandomEnemy](#GetRandomEnemy). Resets chosen enemy counter in case of multiple [GetRandomEnemy](#GetRandomEnemy) calls, for example with The Tower card.
 
 **Parameters**
 | Name | Type | Description | Is Required? | 
 | --- | --- | --- | :---: |
-| tag | string | The tag used in [FindRandomEnemy](#FindRandomEnemy) to mark the enemies as "chosen" | ✅ |
+| tag | string | The tag used in [GetRandomEnemy](#GetRandomEnemy) to mark the enemies as "chosen" | ✅ |
 
 **Returns**
 | Type | Description |
