@@ -12,3 +12,6 @@
    - [Pickup Helpers](Pickup-Helpers)
    - [Player Helpers](Player-Helpers)
    - [Utility Helpers](Utility-Helpers)
+   - [Loot Deck Enums](Loot-Deck-Enums)
+   - [Loot Deck Types](Loot-Deck-Types)
+- [Additional Resources](Additional-Resources)
