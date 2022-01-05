@@ -38,7 +38,7 @@ Some extra notes:
 - The `type` attribute must always be `"special"`
 - Your normal card should have the attribute `pickup` set to `904` and your holographic card should be set to `905`
 
-## Part 3: LUA
+## Part 3: Lua
 
 The Loot Deck API offers a single function to add a new loot card. The【﻿ｃｏｏｌ】part is, adding one loot card through the API adds _two_ new loot cards: a regular loot card, __and__ a ✨holographic✨ loot card.
 
