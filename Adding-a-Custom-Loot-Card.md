@@ -82,7 +82,7 @@ local lootCard = {
     Id = Id,
     Weight = Weight,
     Descriptions = Descriptions,
-    callbacks = {
+    Callbacks = {
         {
             ModCallbacks.MC_USE_CARD,
             MC_USE_CARD,
