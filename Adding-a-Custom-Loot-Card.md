@@ -57,9 +57,6 @@ local Name = Names.en_us
 -- This is a unique identifier for your card, usually a camel case representation of your card's name
 local Tag = "coolNewLootCard"
 
--- This is the id of your card
-local Id = Isaac.GetCardIdByName(Name)
-
 -- This is the weight of your card, used to change how often the loot card will be naturally spawned
 local Weight = 1
 
@@ -79,7 +76,6 @@ local lootCard = {
     Name = Name,
     Names = Names,
     Tag = Tag,
-    Id = Id,
     Weight = Weight,
     Descriptions = Descriptions,
     Callbacks = {
