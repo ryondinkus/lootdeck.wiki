@@ -40,6 +40,24 @@ local player = Isaac.GetPlayer(0) -- player:GetMaxHearts() == 4
 LootDeckAPI.RemoveMaxHearts(player, 2) -- player:GetMaxHearts() == 2
 ```
 
+## GetTotalHearts
+Returns the total number of Black, Broken, Eternal, Golden, Red, Bone, Jar, Rotten, and Soul hearts a player has.
+
+**Parameters**
+| Name | Type | Description | Is Required? | 
+| --- | --- | --- | :---: |
+| player | [EntityPlayer](https://moddingofisaac.com/docs/rep/EntityPlayer.html) | The player to check | ✅ |
+
+**Returns**
+| Type | Description |
+| --- | --- |
+| integer | The total number of (half) hearts a player has |
+
+**Example**
+```lua
+LootDeckAPI.GetTotalHearts(Isaac.GetPlayer(0)) -- 5 total hearts
+```
+
 ## GetPlayerMaxHeartTotal
 Returns the amount of Heart Containers a player has. If the player can only get Soul/Black Hearts, like ???, it returns the amount of Soul/Black Hearts. If the player is The Forgotten, it returns the amount of Bone Hearts. Primarily used to get player's current max health when adding heart containers with [AddTemporaryHealth](#AddTemporaryHealth).
 
