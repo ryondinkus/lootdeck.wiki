@@ -3,6 +3,32 @@ These are helper functions that relate to entities other than pickups and player
 ## ListEnemiesInRoom
 Gets a table with every enemy in the room, including bosses.
 
+This function ignores the following enemies, as we do not count them as alive and vulnerable enemies:
+
+- [ENTITY_BOMBDROP](https://wofsauge.github.io/IsaacDocs/rep/enums/EntityType.html#ENTITY_BOMBDROP)
+- [ENTITY_SHOPKEEPER](https://wofsauge.github.io/IsaacDocs/rep/enums/EntityType.html#ENTITY_SHOPKEEPER)
+- [ENTITY_FIREPLACE](https://wofsauge.github.io/IsaacDocs/rep/enums/EntityType.html#ENTITY_FIREPLACE)
+- [ENTITY_STONEHEAD](https://wofsauge.github.io/IsaacDocs/rep/enums/EntityType.html#ENTITY_STONEHEAD)
+- [ENTITY_POKY](https://wofsauge.github.io/IsaacDocs/rep/enums/EntityType.html#ENTITY_POKY)
+- [ENTITY_ETERNALFLY](https://wofsauge.github.io/IsaacDocs/rep/enums/EntityType.html#ENTITY_ETERNALFLY)
+- [ENTITY_STONE_EYE](https://wofsauge.github.io/IsaacDocs/rep/enums/EntityType.html#ENTITY_STONE_EYE)
+- [ENTITY_CONSTANT_STONE_SHOOTER](https://wofsauge.github.io/IsaacDocs/rep/enums/EntityType.html#ENTITY_CONSTANT_STONE_SHOOTER)
+- [ENTITY_BRIMSTONE_HEAD](https://wofsauge.github.io/IsaacDocs/rep/enums/EntityType.html#ENTITY_BRIMSTONE_HEAD)
+- [ENTITY_WALL_HUGGER](https://wofsauge.github.io/IsaacDocs/rep/enums/EntityType.html#ENTITY_WALL_HUGGER)
+- [ENTITY_GAPING_MAW](https://wofsauge.github.io/IsaacDocs/rep/enums/EntityType.html#ENTITY_GAPING_MAW)
+- [ENTITY_BROKEN_GAPING_MAW](https://wofsauge.github.io/IsaacDocs/rep/enums/EntityType.html#ENTITY_BROKEN_GAPING_MAW)
+- [ENTITY_POOP](https://wofsauge.github.io/IsaacDocs/rep/enums/EntityType.html#ENTITY_POOP)
+- [ENTITY_MOVABLE_TNT](https://wofsauge.github.io/IsaacDocs/rep/enums/EntityType.html#ENTITY_MOVABLE_TNT)
+- [ENTITY_QUAKE_GRIMACE](https://wofsauge.github.io/IsaacDocs/rep/enums/EntityType.html#ENTITY_QUAKE_GRIMACE)
+- [ENTITY_BOMB_GRIMACE](https://wofsauge.github.io/IsaacDocs/rep/enums/EntityType.html#ENTITY_BOMB_GRIMACE)
+- [ENTITY_SPIKEBALL](https://wofsauge.github.io/IsaacDocs/rep/enums/EntityType.html#ENTITY_SPIKEBALL)
+- [ENTITY_DUSTY_DEATHS_HEAD](https://wofsauge.github.io/IsaacDocs/rep/enums/EntityType.html#ENTITY_DUSTY_DEATHS_HEAD)
+- [ENTITY_BALL_AND_CHAIN](https://wofsauge.github.io/IsaacDocs/rep/enums/EntityType.html#ENTITY_BALL_AND_CHAIN)
+- [ENTITY_GENERIC_PROP](https://wofsauge.github.io/IsaacDocs/rep/enums/EntityType.html#ENTITY_GENERIC_PROP)
+- [ENTITY_FROZEN_ENEMY](https://wofsauge.github.io/IsaacDocs/rep/enums/EntityType.html#ENTITY_FROZEN_ENEMY)
+
+ℹ️ This function returns charmed enemies, use the `filter` function to filter out any charmed enemies
+
 **Parameters**
 | Name | Type | Description | Is Required? | Default |
 | --- | --- | --- | :---: | --- |
